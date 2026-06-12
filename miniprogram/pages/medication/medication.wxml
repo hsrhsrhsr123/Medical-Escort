@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">添加药品</view>
+    <view class="field">
+      <view class="field-label">药品名称</view>
+      <input class="field-input" placeholder="如：阿司匹林" value="{{form.name}}" bindinput="onName" />
+    </view>
+    <view class="field">
+      <view class="field-label">剂量</view>
+      <input class="field-input" placeholder="如：100mg / 1片" value="{{form.dosage}}" bindinput="onDosage" />
+    </view>
+    <view class="field">
+      <view class="field-label">服用频次</view>
+      <picker mode="selector" range="{{freqOptions}}" value="{{form.freqIndex}}" bindchange="onFreq">
+        <view class="picker-value">{{freqOptions[form.freqIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">服用时间</view>
+      <picker mode="selector" range="{{timingOptions}}" value="{{form.timingIndex}}" bindchange="onTiming">
+        <view class="picker-value">{{timingOptions[form.timingIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">用药周期</view>
+      <input class="field-input" placeholder="如：7天 / 长期" value="{{form.duration}}" bindinput="onDuration" />
+    </view>
+    <button class="btn-ghost" bindtap="addMedication">+ 添加到列表</button>
+  </view>
+
+  <view class="card" wx:if="{{medications.length}}">
+    <view class="card-title">用药清单（{{medications.length}}）</view>
+    <view class="med-item" wx:for="{{medications}}" wx:key="name">
+      <view class="med-main">
+        <text class="med-name">{{item.name}}</text>
+        <text class="med-sub">{{item.dosage}} · {{item.frequency}} · {{item.timing}} · {{item.duration}}</text>
+      </view>
+      <text class="med-del" data-index="{{index}}" bindtap="removeMedication">删除</text>
+    </view>
+    <button class="btn-primary" style="margin-top:20rpx;" bindtap="generate">生成用药时间表</button>
+  </view>
+
+  <view class="card" wx:if="{{scheduleGroups.length}}">
+    <view class="card-title">用药时间表</view>
+    <view class="day-group" wx:for="{{scheduleGroups}}" wx:key="date">
+      <view class="day-date">📅 {{item.date}}</view>
+      <view class="day-item" wx:for="{{item.items}}" wx:for-item="r" wx:key="time">
+        <text class="day-time">{{r.time}}</text>
+        <text class="day-msg">{{r.medication}} {{r.dosage}}（{{r.timing}}）</text>
+      </view>
+    </view>
+  </view>
+</view>

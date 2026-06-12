@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="empty" wx:if="{{!hasUser}}">
+    请先登记个人信息
+    <view><button class="btn-primary" style="margin-top:32rpx;width:60%;" bindtap="goProfile">去登记</button></view>
+  </view>
+
+  <block wx:elif="{{appointments.length === 0}}">
+    <view class="empty">
+      还没有预约记录
+      <view><button class="btn-primary" style="margin-top:32rpx;width:60%;" bindtap="goHospital">去预约挂号</button></view>
+    </view>
+  </block>
+
+  <view class="card" wx:for="{{appointments}}" wx:key="id">
+    <view class="apt-head">
+      <text class="apt-hospital">{{item.hospital_name}}</text>
+      <text class="tag {{item.statusView.cls}}">{{item.statusView.text}}</text>
+    </view>
+    <view class="apt-row">科室：{{item.department}}</view>
+    <view class="apt-row" wx:if="{{item.doctor_name}}">医生：{{item.doctor_name}}</view>
+    <view class="apt-row">时间：{{item.dateText}}</view>
+    <view class="apt-actions">
+      <button class="btn-ghost apt-btn" data-id="{{item.id}}" bindtap="viewGuidance">就医指导</button>
+      <button
+        class="apt-btn apt-cancel"
+        wx:if="{{item.status !== 'cancelled' && item.status !== 'completed'}}"
+        data-id="{{item.id}}"
+        bindtap="cancel"
+      >取消预约</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">描述您的症状</view>
+    <view class="muted" style="margin-bottom:20rpx;">例如：最近几天一直头晕，有时候还感觉胸闷</view>
+    <textarea
+      class="field-textarea"
+      placeholder="请输入身体不舒服的地方……"
+      value="{{symptoms}}"
+      bindinput="onSymptomInput"
+      maxlength="500"
+    />
+    <button class="btn-primary" style="margin-top:24rpx;" bindtap="analyze">开始智能分析</button>
+  </view>
+
+  <view class="card" wx:if="{{result}}">
+    <view class="card-title">分析结果</view>
+
+    <view class="result-row">
+      <text class="result-label">推荐科室</text>
+      <text class="result-dept">{{result.recommended_department}}</text>
+    </view>
+
+    <view class="result-row" wx:if="{{result.alternative_departments.length}}">
+      <text class="result-label">备选科室</text>
+      <text class="result-value">{{result.alternative_departments}}</text>
+    </view>
+
+    <view class="result-row">
+      <text class="result-label">紧急程度</text>
+      <text class="tag {{urgencyView.cls}}">{{urgencyView.text}}</text>
+    </view>
+
+    <view class="result-block" wx:if="{{result.advice}}">
+      <text class="result-label">就医建议</text>
+      <view class="result-advice">{{result.advice}}</view>
+    </view>
+
+    <button class="btn-primary" style="margin-top:24rpx;" bindtap="goHospital">去预约「{{result.recommended_department}}」</button>
+  </view>
+</view>

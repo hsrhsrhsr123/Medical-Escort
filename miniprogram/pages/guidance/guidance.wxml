@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card" wx:if="{{appointmentInfo}}">
+    <view class="card-title">{{appointmentInfo.hospital_name}}</view>
+    <view class="muted">科室：{{appointmentInfo.department}}</view>
+    <view class="muted" wx:if="{{appointmentInfo.doctor_name}}">医生：{{appointmentInfo.doctor_name}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">就医流程</view>
+    <view class="step" wx:for="{{process}}" wx:key="key">
+      <view class="step-head">
+        <text class="step-no">{{item.no}}</text>
+        <text class="step-name">{{item.name}}</text>
+      </view>
+      <view class="step-body">
+        <view class="step-line" wx:for="{{item.steps}}" wx:for-item="s" wx:key="*this">· {{s}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{reminders.length}}">
+    <view class="card-title">重要提醒</view>
+    <view class="reminder" wx:for="{{reminders}}" wx:key="*this">⚠️ {{item}}</view>
+  </view>
+</view>

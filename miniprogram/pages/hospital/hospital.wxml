@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="card">
+    <view class="field">
+      <view class="field-label">所在区域</view>
+      <input class="field-input" placeholder="如：市中心" value="{{location}}" bindinput="onLocationInput" />
+    </view>
+    <view class="field">
+      <view class="field-label">就诊科室（可选）</view>
+      <input class="field-input" placeholder="如：心血管内科" value="{{department}}" bindinput="onDepartmentInput" />
+    </view>
+    <button class="btn-primary" bindtap="search">搜索医院</button>
+  </view>
+
+  <view class="empty" wx:if="{{searched && hospitals.length === 0}}">未找到符合条件的医院</view>
+
+  <view class="card hospital-card" wx:for="{{hospitals}}" wx:key="id">
+    <view class="hospital-head">
+      <text class="hospital-name">{{item.name}}</text>
+      <text class="tag tag-normal">{{item.level}}</text>
+    </view>
+    <view class="muted">📍 {{item.address}} · {{item.distance}}</view>
+    <view class="hospital-depts">
+      <text class="dept-chip" wx:for="{{item.departments}}" wx:for-item="d" wx:key="*this">{{d}}</text>
+    </view>
+    <button class="btn-ghost" data-hospital="{{item}}" bindtap="openBooking">预约挂号</button>
+  </view>
+</view>
+
+<!-- 预约弹层 -->
+<view class="mask" wx:if="{{showBooking}}" bindtap="closeBooking"></view>
+<view class="sheet" wx:if="{{showBooking}}">
+  <view class="sheet-title">{{activeHospital.name}}</view>
+
+  <view class="field">
+    <view class="field-label">选择日期</view>
+    <picker mode="selector" range="{{dateOptions}}" value="{{dateIndex}}" bindchange="onDateChange">
+      <view class="picker-value">{{dateOptions[dateIndex]}} ▾</view>
+    </picker>
+  </view>
+
+  <view class="field-label">选择时间段</view>
+  <view class="slot-grid">
+    <view
+      class="slot {{!item.available ? 'slot-disabled' : ''}} {{selectedSlot.time === item.time ? 'slot-active' : ''}}"
+      wx:for="{{slots}}"
+      wx:key="time"
+      data-slot="{{item}}"
+      bindtap="selectSlot"
+    >
+      <view class="slot-time">{{item.time}}</view>
+      <view class="slot-doctor">{{item.available ? item.doctor : '已约满'}}</view>
+    </view>
+  </view>
+
+  <button class="btn-primary" style="margin-top:24rpx;" bindtap="confirmBooking">确认预约</button>
+</view>

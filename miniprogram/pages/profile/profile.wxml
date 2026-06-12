@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 已登录 -->
+  <block wx:if="{{user}}">
+    <view class="card profile-card">
+      <view class="avatar">{{avatarChar}}</view>
+      <view class="profile-info">
+        <view class="profile-name">{{user.name}}</view>
+        <view class="muted">{{user.phone}}{{user.gender ? ' · ' + user.gender : ''}}{{user.age ? ' · ' + user.age + '岁' : ''}}</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{user.chronic_diseases || user.allergies}}">
+      <view class="card-title">健康档案</view>
+      <view class="profile-row" wx:if="{{user.chronic_diseases}}">慢性病史：{{user.chronic_diseases}}</view>
+      <view class="profile-row" wx:if="{{user.allergies}}">过敏史：{{user.allergies}}</view>
+    </view>
+
+    <button class="btn-ghost" style="color:#d93025;" bindtap="logout">退出登录</button>
+  </block>
+
+  <!-- 未登录：登记 / 登录 -->
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">登记个人信息</view>
+      <view class="field">
+        <view class="field-label">姓名 *</view>
+        <input class="field-input" data-field="name" bindinput="onInput" placeholder="请输入姓名" />
+      </view>
+      <view class="field">
+        <view class="field-label">手机号 *</view>
+        <input class="field-input" type="number" data-field="phone" bindinput="onInput" placeholder="请输入手机号" />
+      </view>
+      <view class="field">
+        <view class="field-label">性别</view>
+        <picker mode="selector" range="{{genders}}" value="{{form.genderIndex}}" bindchange="onGender">
+          <view class="picker-value">{{genders[form.genderIndex]}} ▾</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">年龄</view>
+        <input class="field-input" type="number" data-field="age" bindinput="onInput" placeholder="请输入年龄" />
+      </view>
+      <view class="field">
+        <view class="field-label">慢性病史（可选）</view>
+        <input class="field-input" data-field="chronic_diseases" bindinput="onInput" placeholder="如：高血压、糖尿病" />
+      </view>
+      <view class="field">
+        <view class="field-label">过敏史（可选）</view>
+        <input class="field-input" data-field="allergies" bindinput="onInput" placeholder="如：青霉素过敏" />
+      </view>
+      <view class="field">
+        <view class="field-label">紧急联系人（可选）</view>
+        <input class="field-input" data-field="emergency_contact_name" bindinput="onInput" placeholder="联系人姓名" />
+      </view>
+      <view class="field">
+        <view class="field-label">紧急联系电话（可选）</view>
+        <input class="field-input" type="number" data-field="emergency_contact_phone" bindinput="onInput" placeholder="联系人电话" />
+      </view>
+      <button class="btn-primary" bindtap="register">登记并使用</button>
+      <button class="btn-ghost" style="margin-top:20rpx;" bindtap="login">已登记？用手机号进入</button>
+    </view>
+  </block>
+</view>

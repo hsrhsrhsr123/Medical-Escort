@@ -1,0 +1,31 @@
+.result-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.result-label {
+  width: 180rpx;
+  color: #888;
+  font-size: 30rpx;
+}
+
+.result-dept {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #2f7cf6;
+}
+
+.result-value { font-size: 32rpx; }
+
+.result-block { padding: 16rpx 0; }
+
+.result-advice {
+  margin-top: 12rpx;
+  background: #f4f6fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  color: #333;
+}

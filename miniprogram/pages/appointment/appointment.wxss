@@ -1,0 +1,34 @@
+.apt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.apt-hospital {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.apt-row {
+  font-size: 30rpx;
+  color: #555;
+  padding: 6rpx 0;
+}
+
+.apt-actions {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.apt-btn {
+  flex: 1;
+  font-size: 30rpx;
+  margin: 0 10rpx;
+}
+
+.apt-cancel {
+  background: #fde8e8;
+  color: #d93025;
+  border-radius: 48rpx;
+}

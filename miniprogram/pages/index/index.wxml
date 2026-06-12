@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-greeting">您好{{userName ? '，' + userName : ''}} 👋</view>
+    <view class="hero-sub">让老人看病更简单，让子女更放心</view>
+  </view>
+
+  <view class="grid">
+    <view
+      class="grid-item"
+      wx:for="{{features}}"
+      wx:key="key"
+      data-url="{{item.url}}"
+      bindtap="goFeature"
+    >
+      <view class="grid-icon">{{item.icon}}</view>
+      <view class="grid-title">{{item.title}}</view>
+      <view class="grid-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="card tip-card">
+    <view class="card-title">温馨提示</view>
+    <view class="muted">本系统提供的建议仅供参考，不能替代专业医生的诊断。紧急情况请立即就医。</view>
+  </view>
+
+  <button class="emergency" bindtap="callEmergency">🚨 紧急呼叫 120</button>
+</view>

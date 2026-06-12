@@ -1,0 +1,16 @@
+{
+  "description": "医疗陪诊助手 微信小程序",
+  "miniprogramRoot": "./",
+  "appid": "touristappid",
+  "projectname": "medical-escort-miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0"
+}
