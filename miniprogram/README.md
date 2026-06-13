@@ -12,7 +12,7 @@
 | 我的预约 | 查看/取消预约、跳转就医指导 | `GET /api/appointments/user/{id}/appointments`、`PUT .../cancel` |
 | 就医指导 | 就医流程分步引导与重要提醒 | `GET /api/guidance/appointment/{id}/full`、`/steps` |
 | 用药提醒 | 录入药品并生成用药时间表 | `POST /api/medications/reminders` |
-| 我的 | 个人信息登记/登录、健康档案 | `POST /api/users/`、`GET /api/users/phone/{phone}` |
+| 我的 | 微信一键登录、个人信息登记/编辑、健康档案 | `POST /api/users/wx-login`、`POST /api/users/`、`PUT /api/users/{id}` |
 
 ## 目录结构
 
@@ -44,6 +44,22 @@ miniprogram/
 3. 由于使用 `localhost` 调试，在工具的 **详情 → 本地设置** 中勾选
    「**不校验合法域名、web-view、TLS 版本以及 HTTPS 证书**」。
 4. 编译预览即可。首次使用请先在「我的」页面登记个人信息。
+
+## 微信登录
+
+「我的」页面支持 **微信一键登录**：
+
+1. 前端调用 `wx.login()` 获取临时凭证 `code`，连同稳定设备标识 `mock_id`
+   一起发送给后端 `POST /api/users/wx-login`。
+2. 后端用 `code` 调用微信 `jscode2session` 换取 `openid`，按 `openid`
+   自动注册或登录用户，返回用户信息。
+3. 首次登录的用户会被引导补全姓名、手机号、健康档案等资料（`PUT /api/users/{id}`）。
+
+**开发模式**：当后端未配置 `WX_APPID` / `WX_SECRET` 时，会自动启用「模拟登录」，
+用前端的 `mock_id` 作为 openid，因此无需真实小程序凭证即可在开发者工具中完整体验登录流程。
+
+**正式环境**：在后端 `.env` 中填入 `WX_APPID` 和 `WX_SECRET`（小程序后台获取），
+即可切换为真实微信登录。
 
 ## 配置说明
 

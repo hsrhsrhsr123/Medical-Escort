@@ -31,7 +31,16 @@ class Settings(BaseSettings):
     # 医院API配置
     hospital_api_base_url: Optional[str] = None
     hospital_api_key: Optional[str] = None
-    
+
+    # 微信小程序配置
+    wx_appid: Optional[str] = None
+    wx_secret: Optional[str] = None
+
+    @property
+    def wx_mock_login(self) -> bool:
+        """未配置 AppID/Secret 时启用本地模拟登录，方便开发调试"""
+        return not (self.wx_appid and self.wx_secret)
+
     class Config:
         env_file = ".env"
         case_sensitive = False

@@ -4,6 +4,7 @@ const { request } = require('./request');
 
 module.exports = {
   // ===== 用户管理 =====
+  wxLogin: (data) => request({ url: '/api/users/wx-login', method: 'POST', data }),
   createUser: (data) => request({ url: '/api/users/', method: 'POST', data }),
   getUser: (userId) => request({ url: `/api/users/${userId}` }),
   getUserByPhone: (phone) => request({ url: `/api/users/phone/${phone}` }),

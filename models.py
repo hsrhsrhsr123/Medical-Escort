@@ -15,7 +15,9 @@ class User(Base):
     
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(50), nullable=False)
-    phone = Column(String(20), unique=True, nullable=False, index=True)
+    # 微信登录用户初始可能没有手机号，因此允许为空
+    phone = Column(String(20), unique=True, nullable=True, index=True)
+    openid = Column(String(64), unique=True, index=True)  # 微信小程序 openid
     id_card = Column(String(18), unique=True)
     age = Column(Integer)
     gender = Column(String(10))

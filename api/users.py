@@ -5,8 +5,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import Optional
+import requests
 from database import get_db
 from models import User
+from config import settings
 from loguru import logger
 
 router = APIRouter()
@@ -30,6 +32,9 @@ class UserCreate(BaseModel):
 class UserUpdate(BaseModel):
     """用户更新模型"""
     name: Optional[str] = None
+    phone: Optional[str] = None
+    age: Optional[int] = None
+    gender: Optional[str] = None
     address: Optional[str] = None
     emergency_contact_name: Optional[str] = None
     emergency_contact_phone: Optional[str] = None
@@ -45,9 +50,86 @@ class UserResponse(BaseModel):
     phone: str
     age: Optional[int]
     gender: Optional[str]
-    
+
     class Config:
         from_attributes = True
+
+
+class WxLoginRequest(BaseModel):
+    """微信登录请求"""
+    code: str                       # wx.login 返回的临时登录凭证
+    mock_id: Optional[str] = None   # 开发模式下用于标识设备的稳定 ID
+    name: Optional[str] = None      # 可选，首次登录时携带的昵称
+
+
+def _resolve_openid(req: WxLoginRequest) -> str:
+    """用 code 换取微信 openid；未配置 AppID/Secret 时使用本地模拟值"""
+    if settings.wx_mock_login:
+        # 开发模式：使用前端传来的稳定设备 ID，保证同一设备多次登录是同一用户
+        seed = req.mock_id or req.code
+        logger.warning("微信登录处于模拟模式（未配置 WX_APPID/WX_SECRET）")
+        return f"mock_{seed}"
+
+    url = "https://api.weixin.qq.com/sns/jscode2session"
+    params = {
+        "appid": settings.wx_appid,
+        "secret": settings.wx_secret,
+        "js_code": req.code,
+        "grant_type": "authorization_code",
+    }
+    try:
+        resp = requests.get(url, params=params, timeout=5)
+        data = resp.json()
+    except Exception as e:
+        logger.error(f"调用微信登录接口失败: {e}")
+        raise HTTPException(status_code=502, detail="微信登录服务暂时不可用")
+
+    if data.get("errcode"):
+        logger.error(f"微信登录失败: {data}")
+        raise HTTPException(status_code=400, detail=f"微信登录失败: {data.get('errmsg')}")
+
+    openid = data.get("openid")
+    if not openid:
+        raise HTTPException(status_code=400, detail="未能获取微信 openid")
+    return openid
+
+
+def _user_to_dict(user: User) -> dict:
+    """统一的用户返回结构"""
+    return {
+        "id": user.id,
+        "name": user.name,
+        "phone": user.phone,
+        "age": user.age,
+        "gender": user.gender,
+        "allergies": user.allergies,
+        "chronic_diseases": user.chronic_diseases,
+        "emergency_contact_name": user.emergency_contact_name,
+        "emergency_contact_phone": user.emergency_contact_phone,
+        "is_new": False,
+    }
+
+
+@router.post("/wx-login")
+async def wx_login(req: WxLoginRequest, db: Session = Depends(get_db)):
+    """微信小程序登录：用 code 换取 openid，并自动注册/登录用户"""
+    openid = _resolve_openid(req)
+
+    user = db.query(User).filter(User.openid == openid).first()
+    is_new = False
+    if not user:
+        user = User(openid=openid, name=(req.name or "微信用户"))
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+        is_new = True
+        logger.info(f"微信新用户注册: openid={openid[:12]}... id={user.id}")
+    else:
+        logger.info(f"微信用户登录: id={user.id}")
+
+    result = _user_to_dict(user)
+    result["is_new"] = is_new
+    return result
 
 
 @router.post("/", response_model=UserResponse)

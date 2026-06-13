@@ -1,34 +1,49 @@
 <view class="container">
-  <!-- 已登录 -->
-  <block wx:if="{{user}}">
+  <!-- 已登录且非编辑态 -->
+  <block wx:if="{{user && !editing}}">
     <view class="card profile-card">
       <view class="avatar">{{avatarChar}}</view>
       <view class="profile-info">
         <view class="profile-name">{{user.name}}</view>
-        <view class="muted">{{user.phone}}{{user.gender ? ' · ' + user.gender : ''}}{{user.age ? ' · ' + user.age + '岁' : ''}}</view>
+        <view class="muted">
+          {{user.phone || '未绑定手机号'}}{{user.gender ? ' · ' + user.gender : ''}}{{user.age ? ' · ' + user.age + '岁' : ''}}
+        </view>
       </view>
     </view>
 
-    <view class="card" wx:if="{{user.chronic_diseases || user.allergies}}">
+    <view class="card" wx:if="{{user.chronic_diseases || user.allergies || user.emergency_contact_name}}">
       <view class="card-title">健康档案</view>
       <view class="profile-row" wx:if="{{user.chronic_diseases}}">慢性病史：{{user.chronic_diseases}}</view>
       <view class="profile-row" wx:if="{{user.allergies}}">过敏史：{{user.allergies}}</view>
+      <view class="profile-row" wx:if="{{user.emergency_contact_name}}">
+        紧急联系人：{{user.emergency_contact_name}} {{user.emergency_contact_phone}}
+      </view>
     </view>
 
-    <button class="btn-ghost" style="color:#d93025;" bindtap="logout">退出登录</button>
+    <button class="btn-primary" bindtap="editProfile">编辑资料</button>
+    <button class="btn-ghost" style="margin-top:20rpx;color:#d93025;" bindtap="logout">退出登录</button>
   </block>
 
-  <!-- 未登录：登记 / 登录 -->
+  <!-- 未登录 / 编辑资料 -->
   <block wx:else>
+    <!-- 未登录时优先展示微信一键登录 -->
+    <view class="card login-card" wx:if="{{!user}}">
+      <view class="card-title">登录</view>
+      <view class="muted" style="margin-bottom:24rpx;">使用微信账号快速登录，无需填写信息</view>
+      <button class="btn-primary wx-btn" bindtap="wxLogin">
+        <text class="wx-icon">💬</text> 微信一键登录
+      </button>
+    </view>
+
     <view class="card">
-      <view class="card-title">登记个人信息</view>
+      <view class="card-title">{{user ? '完善个人资料' : '手动登记个人信息'}}</view>
       <view class="field">
         <view class="field-label">姓名 *</view>
-        <input class="field-input" data-field="name" bindinput="onInput" placeholder="请输入姓名" />
+        <input class="field-input" data-field="name" value="{{form.name}}" bindinput="onInput" placeholder="请输入姓名" />
       </view>
       <view class="field">
-        <view class="field-label">手机号 *</view>
-        <input class="field-input" type="number" data-field="phone" bindinput="onInput" placeholder="请输入手机号" />
+        <view class="field-label">手机号{{user ? '' : ' *'}}</view>
+        <input class="field-input" type="number" data-field="phone" value="{{form.phone}}" bindinput="onInput" placeholder="请输入手机号" />
       </view>
       <view class="field">
         <view class="field-label">性别</view>
@@ -38,26 +53,35 @@
       </view>
       <view class="field">
         <view class="field-label">年龄</view>
-        <input class="field-input" type="number" data-field="age" bindinput="onInput" placeholder="请输入年龄" />
+        <input class="field-input" type="number" data-field="age" value="{{form.age}}" bindinput="onInput" placeholder="请输入年龄" />
       </view>
       <view class="field">
         <view class="field-label">慢性病史（可选）</view>
-        <input class="field-input" data-field="chronic_diseases" bindinput="onInput" placeholder="如：高血压、糖尿病" />
+        <input class="field-input" data-field="chronic_diseases" value="{{form.chronic_diseases}}" bindinput="onInput" placeholder="如：高血压、糖尿病" />
       </view>
       <view class="field">
         <view class="field-label">过敏史（可选）</view>
-        <input class="field-input" data-field="allergies" bindinput="onInput" placeholder="如：青霉素过敏" />
+        <input class="field-input" data-field="allergies" value="{{form.allergies}}" bindinput="onInput" placeholder="如：青霉素过敏" />
       </view>
       <view class="field">
         <view class="field-label">紧急联系人（可选）</view>
-        <input class="field-input" data-field="emergency_contact_name" bindinput="onInput" placeholder="联系人姓名" />
+        <input class="field-input" data-field="emergency_contact_name" value="{{form.emergency_contact_name}}" bindinput="onInput" placeholder="联系人姓名" />
       </view>
       <view class="field">
         <view class="field-label">紧急联系电话（可选）</view>
-        <input class="field-input" type="number" data-field="emergency_contact_phone" bindinput="onInput" placeholder="联系人电话" />
+        <input class="field-input" type="number" data-field="emergency_contact_phone" value="{{form.emergency_contact_phone}}" bindinput="onInput" placeholder="联系人电话" />
       </view>
-      <button class="btn-primary" bindtap="register">登记并使用</button>
-      <button class="btn-ghost" style="margin-top:20rpx;" bindtap="login">已登记？用手机号进入</button>
+
+      <!-- 已登录：保存/取消 -->
+      <block wx:if="{{user}}">
+        <button class="btn-primary" bindtap="saveProfile">保存</button>
+        <button class="btn-ghost" style="margin-top:20rpx;" bindtap="cancelEdit">取消</button>
+      </block>
+      <!-- 未登录：登记/手机号登录 -->
+      <block wx:else>
+        <button class="btn-primary" bindtap="register">登记并使用</button>
+        <button class="btn-ghost" style="margin-top:20rpx;" bindtap="login">已登记？用手机号进入</button>
+      </block>
     </view>
   </block>
 </view>

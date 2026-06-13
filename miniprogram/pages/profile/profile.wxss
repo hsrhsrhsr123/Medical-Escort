@@ -33,3 +33,14 @@
   padding: 24rpx;
   font-size: 32rpx;
 }
+
+.login-card { text-align: center; }
+
+.wx-btn {
+  background: #07c160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wx-icon { margin-right: 12rpx; }
