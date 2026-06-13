@@ -12,6 +12,7 @@
 | 我的预约 | 查看/取消预约、跳转就医指导 | `GET /api/appointments/user/{id}/appointments`、`PUT .../cancel` |
 | 就医指导 | 就医流程分步引导与重要提醒 | `GET /api/guidance/appointment/{id}/full`、`/steps` |
 | 用药提醒 | 录入药品并生成用药时间表 | `POST /api/medications/reminders` |
+| 被陪诊人 | 家属管理多位老人、切换当前陪诊对象 | `GET/POST /api/users/{id}/patients`、`DELETE /api/users/patients/{id}` |
 | 我的 | 微信一键登录、个人信息登记/编辑、健康档案 | `POST /api/users/wx-login`、`POST /api/users/`、`PUT /api/users/{id}` |
 
 ## 目录结构
@@ -60,6 +61,17 @@ miniprogram/
 
 **正式环境**：在后端 `.env` 中填入 `WX_APPID` 和 `WX_SECRET`（小程序后台获取），
 即可切换为真实微信登录。
+
+## 家属管理多位老人
+
+微信登录的账号即「家属（监护人）」。在「被陪诊人」页面，家属可以添加并管理多位老人
+（如父亲、母亲），并随时**切换当前被陪诊人**。切换后，症状分析、预约挂号、用药提醒、
+我的预约等功能都会作用于当前选中的老人。
+
+- 数据模型：被陪诊人复用 `users` 表，通过自关联字段 `guardian_id` 挂在家属账号下，
+  这样预约、用药等记录可直接复用 `user_id`。
+- 当前选中的被陪诊人缓存在小程序本地（`activePatient`），并在首页 / 我的预约页顶部展示。
+- 若家属未添加任何被陪诊人，相关功能会回退为针对家属本人。
 
 ## 配置说明
 

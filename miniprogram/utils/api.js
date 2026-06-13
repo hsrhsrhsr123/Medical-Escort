@@ -11,6 +11,11 @@ module.exports = {
   updateUser: (userId, data) => request({ url: `/api/users/${userId}`, method: 'PUT', data }),
   getHealthProfile: (userId) => request({ url: `/api/users/${userId}/health-profile` }),
 
+  // ===== 被陪诊人（老人）管理 =====
+  listPatients: (guardianId) => request({ url: `/api/users/${guardianId}/patients` }),
+  addPatient: (guardianId, data) => request({ url: `/api/users/${guardianId}/patients`, method: 'POST', data }),
+  deletePatient: (patientId) => request({ url: `/api/users/patients/${patientId}`, method: 'DELETE' }),
+
   // ===== 预约挂号 =====
   analyzeSymptoms: (data) => request({ url: '/api/appointments/analyze-symptoms', method: 'POST', data }),
   searchHospitals: (location, department) =>

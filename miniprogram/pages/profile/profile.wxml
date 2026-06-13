@@ -20,6 +20,11 @@
       </view>
     </view>
 
+    <view class="card entry-card" bindtap="goPatients">
+      <text class="entry-title">👵 管理被陪诊人</text>
+      <text class="entry-arrow">›</text>
+    </view>
+
     <button class="btn-primary" bindtap="editProfile">编辑资料</button>
     <button class="btn-ghost" style="margin-top:20rpx;color:#d93025;" bindtap="logout">退出登录</button>
   </block>

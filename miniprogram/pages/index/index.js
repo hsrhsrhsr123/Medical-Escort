@@ -4,6 +4,8 @@ const app = getApp();
 Page({
   data: {
     userName: '',
+    subjectName: '',
+    loggedIn: false,
     features: [
       { key: 'symptom', icon: '🩺', title: '症状分析', desc: 'AI 智能导诊推荐科室', url: '/pages/symptom/symptom' },
       { key: 'hospital', icon: '🏥', title: '预约挂号', desc: '查找医院并预约就诊', url: '/pages/hospital/hospital' },
@@ -14,7 +16,20 @@ Page({
 
   onShow() {
     const user = app.globalData.userInfo;
-    this.setData({ userName: user ? user.name : '' });
+    const subject = app.getSubject();
+    this.setData({
+      userName: user ? user.name : '',
+      loggedIn: !!user,
+      subjectName: subject ? subject.name : ''
+    });
+  },
+
+  goPatients() {
+    if (!app.globalData.userInfo) {
+      wx.switchTab({ url: '/pages/profile/profile' });
+      return;
+    }
+    wx.navigateTo({ url: '/pages/patients/patients' });
   },
 
   goFeature(e) {

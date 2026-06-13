@@ -39,6 +39,13 @@ Page({
     app.wxLogin().then((user) => {
       this.applyUser(user);
       wx.showToast({ title: user.is_new ? '欢迎使用' : '登录成功', icon: 'success' });
+      // 加载已管理的被陪诊人，若有则默认选中第一位
+      api.listPatients(user.id).then((res) => {
+        const patients = res.patients || [];
+        if (patients.length && !app.globalData.activePatient) {
+          app.setActivePatient(patients[0]);
+        }
+      }).catch(() => {});
       // 新用户引导补全资料
       if (user.is_new || !user.phone) {
         this.editProfile();
@@ -107,6 +114,10 @@ Page({
       this.setData({ editing: false });
       wx.showToast({ title: '已保存', icon: 'success' });
     }).catch(() => {});
+  },
+
+  goPatients() {
+    wx.navigateTo({ url: '/pages/patients/patients' });
   },
 
   logout() {

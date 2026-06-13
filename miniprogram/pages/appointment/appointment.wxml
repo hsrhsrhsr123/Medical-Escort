@@ -1,4 +1,9 @@
 <view class="container">
+  <view class="subject-bar" wx:if="{{hasUser}}" bindtap="goPatients">
+    <text>当前被陪诊人：<text class="subject-name">{{subjectName}}</text></text>
+    <text class="subject-switch">切换 ›</text>
+  </view>
+
   <view class="empty" wx:if="{{!hasUser}}">
     请先登记个人信息
     <view><button class="btn-primary" style="margin-top:32rpx;width:60%;" bindtap="goProfile">去登记</button></view>

@@ -52,11 +52,10 @@ Page({
       wx.showToast({ title: '请先添加药品', icon: 'none' });
       return;
     }
-    const user = app.globalData.userInfo;
-    const userId = user ? user.id : 0;
+    const subjectId = app.getSubjectId() || 0;
 
     api.generateReminders({
-      user_id: userId,
+      user_id: subjectId,
       medications: this.data.medications
     }).then((res) => {
       this.groupReminders(res.reminders || []);

@@ -34,6 +34,15 @@
   font-size: 32rpx;
 }
 
+.entry-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entry-title { font-size: 34rpx; }
+.entry-arrow { color: #bbb; font-size: 40rpx; }
+
 .login-card { text-align: center; }
 
 .wx-btn {

@@ -3,7 +3,7 @@
 """
 from sqlalchemy import Column, Integer, String, DateTime, Text, ForeignKey, Boolean, JSON
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship, backref
 from datetime import datetime
 
 Base = declarative_base()
@@ -18,6 +18,9 @@ class User(Base):
     # 微信登录用户初始可能没有手机号，因此允许为空
     phone = Column(String(20), unique=True, nullable=True, index=True)
     openid = Column(String(64), unique=True, index=True)  # 微信小程序 openid
+    # 家属（监护人）账号：被陪诊人挂在家属账号下，实现一个微信号管理多位老人
+    guardian_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
+    relation = Column(String(20))  # 被陪诊人与家属的关系，如：父亲/母亲/本人
     id_card = Column(String(18), unique=True)
     age = Column(Integer)
     gender = Column(String(10))
@@ -36,6 +39,12 @@ class User(Base):
     # 关联关系
     appointments = relationship("Appointment", back_populates="user")
     medical_records = relationship("MedicalRecord", back_populates="user")
+    # 家属 -> 被陪诊人（一对多自关联）
+    patients = relationship(
+        "User",
+        backref=backref("guardian", remote_side=[id]),
+        foreign_keys=[guardian_id]
+    )
 
 
 class Appointment(Base):

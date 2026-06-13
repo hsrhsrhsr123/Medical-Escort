@@ -1,0 +1,81 @@
+.patient-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid transparent;
+}
+
+.patient-active {
+  border-color: #2f7cf6;
+  background: #f5f9ff;
+}
+
+.patient-main { flex: 1; }
+
+.patient-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.relation-chip {
+  background: #eef4ff;
+  color: #2f7cf6;
+  font-size: 24rpx;
+  font-weight: normal;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
+}
+
+.current-chip {
+  background: #2f7cf6;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: normal;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+}
+
+.patient-del {
+  color: #d93025;
+  font-size: 28rpx;
+  padding: 16rpx 0 16rpx 24rpx;
+}
+
+/* 弹层（与 hospital 页一致） */
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx;
+  z-index: 11;
+  max-height: 84vh;
+  overflow-y: auto;
+}
+
+.sheet-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.picker-value {
+  background: #f4f6fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+}

@@ -12,17 +12,18 @@ const STATUS_MAP = {
 Page({
   data: {
     hasUser: false,
+    subjectName: '',
     appointments: []
   },
 
   onShow() {
-    const user = app.globalData.userInfo;
-    if (!user) {
-      this.setData({ hasUser: false, appointments: [] });
+    const subject = app.getSubject();
+    if (!subject) {
+      this.setData({ hasUser: false, appointments: [], subjectName: '' });
       return;
     }
-    this.setData({ hasUser: true });
-    this.loadAppointments(user.id);
+    this.setData({ hasUser: true, subjectName: subject.name });
+    this.loadAppointments(subject.id);
   },
 
   loadAppointments(userId) {
@@ -50,12 +51,13 @@ Page({
         if (!res.confirm) return;
         api.cancelAppointment(id).then(() => {
           wx.showToast({ title: '已取消', icon: 'success' });
-          this.loadAppointments(app.globalData.userInfo.id);
+          this.loadAppointments(app.getSubjectId());
         }).catch(() => {});
       }
     });
   },
 
   goProfile() { wx.switchTab({ url: '/pages/profile/profile' }); },
-  goHospital() { wx.navigateTo({ url: '/pages/hospital/hospital' }); }
+  goHospital() { wx.navigateTo({ url: '/pages/hospital/hospital' }); },
+  goPatients() { wx.navigateTo({ url: '/pages/patients/patients' }); }
 });

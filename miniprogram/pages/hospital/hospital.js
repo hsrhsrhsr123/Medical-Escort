@@ -73,10 +73,10 @@ Page({
   },
 
   confirmBooking() {
-    const user = app.globalData.userInfo;
-    if (!user) {
+    const subjectId = app.getSubjectId();
+    if (!subjectId) {
       wx.showModal({
-        title: '提示', content: '请先在「我的」页面登记个人信息。', showCancel: false,
+        title: '提示', content: '请先登录并添加被陪诊人。', showCancel: false,
         success: () => wx.switchTab({ url: '/pages/profile/profile' })
       });
       return;
@@ -92,7 +92,7 @@ Page({
     const dept = this.data.department.trim() || h.departments[0];
 
     api.createAppointment({
-      user_id: user.id,
+      user_id: subjectId,
       hospital_id: h.id,
       hospital_name: h.name,
       department: dept,

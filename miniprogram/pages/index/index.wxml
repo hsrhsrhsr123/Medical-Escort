@@ -4,6 +4,12 @@
     <view class="hero-sub">让老人看病更简单，让子女更放心</view>
   </view>
 
+  <view class="subject-bar" wx:if="{{loggedIn}}" bindtap="goPatients">
+    <text wx:if="{{subjectName}}">当前被陪诊人：<text class="subject-name">{{subjectName}}</text></text>
+    <text wx:else>请添加被陪诊人（老人）</text>
+    <text class="subject-switch">{{subjectName ? '切换' : '去添加'}} ›</text>
+  </view>
+
   <view class="grid">
     <view
       class="grid-item"

@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/patients/patients",
     "pages/symptom/symptom",
     "pages/hospital/hospital",
     "pages/appointment/appointment",

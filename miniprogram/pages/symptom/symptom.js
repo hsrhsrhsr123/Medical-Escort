@@ -25,18 +25,18 @@ Page({
       wx.showToast({ title: '请先描述症状', icon: 'none' });
       return;
     }
-    const user = app.globalData.userInfo;
-    if (!user) {
+    const subjectId = app.getSubjectId();
+    if (!subjectId) {
       wx.showModal({
         title: '提示',
-        content: '请先在「我的」页面登记个人信息后再使用。',
+        content: '请先登录并添加被陪诊人后再使用。',
         showCancel: false,
         success: () => wx.switchTab({ url: '/pages/profile/profile' })
       });
       return;
     }
 
-    api.analyzeSymptoms({ user_id: user.id, symptoms }).then((res) => {
+    api.analyzeSymptoms({ user_id: subjectId, symptoms }).then((res) => {
       const urgencyView = URGENCY_MAP[res.urgency] || URGENCY_MAP['normal'];
       this.setData({ result: res, urgencyView });
     }).catch(() => {});

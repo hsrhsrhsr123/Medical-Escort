@@ -17,6 +17,21 @@
   opacity: 0.92;
 }
 
+.subject-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  font-size: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.subject-bar .subject-name { font-weight: bold; color: #2f7cf6; }
+.subject-bar .subject-switch { color: #2f7cf6; }
+
 .grid {
   display: flex;
   flex-wrap: wrap;

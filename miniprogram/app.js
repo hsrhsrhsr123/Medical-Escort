@@ -5,14 +5,19 @@ App({
     // 本地开发：在微信开发者工具中勾选「不校验合法域名」即可使用 localhost。
     // 正式发布：需替换为已在小程序后台配置的 HTTPS 域名。
     baseUrl: 'http://localhost:8000',
-    userInfo: null
+    userInfo: null,        // 当前登录账号（家属/监护人）
+    activePatient: null    // 当前选中的被陪诊人（老人）
   },
 
   onLaunch() {
-    // 恢复本地缓存的登录用户
+    // 恢复本地缓存的登录用户与当前被陪诊人
     const userInfo = wx.getStorageSync('userInfo');
     if (userInfo) {
       this.globalData.userInfo = userInfo;
+    }
+    const activePatient = wx.getStorageSync('activePatient');
+    if (activePatient) {
+      this.globalData.activePatient = activePatient;
     }
   },
 
@@ -25,7 +30,28 @@ App({
   // 退出登录
   clearUser() {
     this.globalData.userInfo = null;
+    this.setActivePatient(null);
     wx.removeStorageSync('userInfo');
+  },
+
+  // 设置当前被陪诊人
+  setActivePatient(patient) {
+    this.globalData.activePatient = patient || null;
+    if (patient) {
+      wx.setStorageSync('activePatient', patient);
+    } else {
+      wx.removeStorageSync('activePatient');
+    }
+  },
+
+  // 当前就医操作的对象：优先选中的被陪诊人，否则为登录账号本人
+  getSubject() {
+    return this.globalData.activePatient || this.globalData.userInfo || null;
+  },
+
+  getSubjectId() {
+    const s = this.getSubject();
+    return s ? s.id : null;
   },
 
   // 获取/生成一个稳定的设备标识，供未配置 AppID 的开发模式识别同一用户

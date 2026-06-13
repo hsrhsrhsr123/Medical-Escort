@@ -106,8 +106,23 @@ def _user_to_dict(user: User) -> dict:
         "chronic_diseases": user.chronic_diseases,
         "emergency_contact_name": user.emergency_contact_name,
         "emergency_contact_phone": user.emergency_contact_phone,
+        "guardian_id": user.guardian_id,
+        "relation": user.relation,
         "is_new": False,
     }
+
+
+class PatientCreate(BaseModel):
+    """被陪诊人（老人）创建模型"""
+    name: str
+    relation: Optional[str] = None  # 与家属的关系
+    phone: Optional[str] = None
+    age: Optional[int] = None
+    gender: Optional[str] = None
+    chronic_diseases: Optional[str] = None
+    allergies: Optional[str] = None
+    emergency_contact_name: Optional[str] = None
+    emergency_contact_phone: Optional[str] = None
 
 
 @router.post("/wx-login")
@@ -130,6 +145,53 @@ async def wx_login(req: WxLoginRequest, db: Session = Depends(get_db)):
     result = _user_to_dict(user)
     result["is_new"] = is_new
     return result
+
+
+@router.get("/{guardian_id}/patients")
+async def list_patients(guardian_id: int, db: Session = Depends(get_db)):
+    """获取某家属账号下管理的所有被陪诊人（老人）"""
+    guardian = db.query(User).filter(User.id == guardian_id).first()
+    if not guardian:
+        raise HTTPException(status_code=404, detail="账号不存在")
+
+    patients = db.query(User).filter(User.guardian_id == guardian_id)\
+        .order_by(User.created_at.asc()).all()
+    return {
+        "success": True,
+        "count": len(patients),
+        "patients": [_user_to_dict(p) for p in patients]
+    }
+
+
+@router.post("/{guardian_id}/patients")
+async def add_patient(guardian_id: int, patient: PatientCreate, db: Session = Depends(get_db)):
+    """为家属账号添加一位被陪诊人（老人）"""
+    guardian = db.query(User).filter(User.id == guardian_id).first()
+    if not guardian:
+        raise HTTPException(status_code=404, detail="账号不存在")
+
+    db_patient = User(guardian_id=guardian_id, **patient.dict())
+    db.add(db_patient)
+    db.commit()
+    db.refresh(db_patient)
+
+    logger.info(f"家属{guardian_id} 添加被陪诊人: {patient.name} (ID: {db_patient.id})")
+    return _user_to_dict(db_patient)
+
+
+@router.delete("/patients/{patient_id}")
+async def delete_patient(patient_id: int, db: Session = Depends(get_db)):
+    """删除一位被陪诊人（仅限挂在家属账号下的被陪诊人）"""
+    patient = db.query(User).filter(User.id == patient_id).first()
+    if not patient:
+        raise HTTPException(status_code=404, detail="被陪诊人不存在")
+    if patient.guardian_id is None:
+        raise HTTPException(status_code=400, detail="该账号不是被陪诊人，无法删除")
+
+    db.delete(patient)
+    db.commit()
+    logger.info(f"删除被陪诊人: ID={patient_id}")
+    return {"success": True, "message": "已删除"}
 
 
 @router.post("/", response_model=UserResponse)
