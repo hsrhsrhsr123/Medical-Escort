@@ -1,0 +1,15 @@
+{
+  "description": "医疗陪诊小程序(仿马蜂窝风格)",
+  "projectname": "medical-escort-miniprogram",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "enhance": true
+  },
+  "condition": {}
+}

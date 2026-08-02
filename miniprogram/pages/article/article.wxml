@@ -1,0 +1,41 @@
+<view class="page" wx:if="{{article}}">
+  <!-- 头图 -->
+  <view class="art-hero cover-{{article.cover}}">
+    <text class="art-hero-emoji">{{article.emoji}}</text>
+  </view>
+
+  <view class="art-body">
+    <view class="tag tag-yellow">{{article.category}}</view>
+    <view class="art-title">{{article.title}}</view>
+
+    <view class="art-author">
+      <text class="art-avatar">{{article.avatar}}</text>
+      <view class="flex-1">
+        <view class="art-name">{{article.author}}</view>
+        <view class="text-secondary">{{article.views}} 次浏览</view>
+      </view>
+    </view>
+
+    <view class="art-para" wx:for="{{article.content}}" wx:key="*this">{{item}}</view>
+
+    <view class="art-disclaimer">
+      本文内容仅供参考,不构成医疗建议。具体诊疗请遵医嘱。
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="art-bar">
+    <view class="art-action" bindtap="onLikeTap">
+      <text class="art-action-icon">{{liked ? '❤️' : '🤍'}}</text>
+      <text>{{liked ? article.likes + 1 : article.likes}}</text>
+    </view>
+    <view class="art-action" bindtap="onCollectTap">
+      <text class="art-action-icon">{{collected ? '⭐' : '☆'}}</text>
+      <text>收藏</text>
+    </view>
+    <button class="art-share" open-type="share">
+      <text class="art-action-icon">↗️</text>
+      <text>分享给家人</text>
+    </button>
+  </view>
+</view>

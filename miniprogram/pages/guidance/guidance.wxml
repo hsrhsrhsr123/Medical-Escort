@@ -1,0 +1,44 @@
+<view class="page safe-bottom">
+  <!-- 步骤进度条 -->
+  <scroll-view class="steps-bar" scroll-x scroll-into-view="step-{{current}}">
+    <view class="steps-inner">
+      <view wx:for="{{steps}}" wx:key="step" id="step-{{index}}"
+        class="step-node {{index == current ? 'step-current' : current > index ? 'step-done' : ''}}"
+        bindtap="onStepTap" data-index="{{index}}">
+        <view class="step-circle">{{current > index ? '✓' : item.step}}</view>
+        <view class="step-name">{{item.name}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 当前步骤详情 -->
+  <block wx:if="{{steps.length}}">
+    <view class="card step-card">
+      <view class="step-head">
+        <text class="step-icon">{{steps[current].icon}}</text>
+        <view class="flex-1">
+          <view class="step-title">第 {{steps[current].step}} 步 · {{steps[current].name}}</view>
+          <view class="step-loc">📍 {{steps[current].location}}</view>
+        </view>
+        <view class="voice-btn" bindtap="onVoiceTap">🔊</view>
+      </view>
+
+      <view class="step-desc">{{steps[current].desc}}</view>
+
+      <view class="tips">
+        <view class="tips-title">💡 贴心提示</view>
+        <view class="tip" wx:for="{{steps[current].tips}}" wx:key="*this">
+          <text class="tip-dot">•</text>
+          <text class="flex-1">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="nav-btns">
+      <button class="btn-ghost nav-btn" bindtap="onPrev" disabled="{{current == 0}}">上一步</button>
+      <button class="btn-primary nav-btn" bindtap="onNext">
+        {{current == steps.length - 1 ? '全部完成' : '完成,下一步'}}
+      </button>
+    </view>
+  </block>
+</view>

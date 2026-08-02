@@ -1,0 +1,83 @@
+<view class="page">
+  <!-- 顶部黄色搜索区(马蜂窝风格) -->
+  <view class="header brand-bg">
+    <view class="search-bar" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索医院、科室、症状</text>
+    </view>
+  </view>
+
+  <!-- 轮播 banner -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="4000"
+    indicator-color="rgba(255,255,255,.5)" indicator-active-color="#ffffff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner cover-{{item.cover}}" bindtap="onBannerTap" data-id="{{item.id}}">
+        <view class="banner-emoji">{{item.emoji}}</view>
+        <view class="banner-text">
+          <view class="banner-title">{{item.title}}</view>
+          <view class="banner-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 金刚区入口 -->
+  <view class="entries card">
+    <view class="entry" wx:for="{{entries}}" wx:key="name"
+      bindtap="onEntryTap" data-url="{{item.url}}" data-tab="{{item.tab}}" data-action="{{item.action}}">
+      <view class="entry-icon">{{item.icon}}</view>
+      <view class="entry-name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- 内容分类 tab -->
+  <view class="cate-tabs">
+    <view wx:for="{{categories}}" wx:key="*this"
+      class="cate-tab {{activeCategory == index ? 'cate-tab-active' : ''}}"
+      bindtap="onCategoryTap" data-index="{{index}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 双列瀑布流(马蜂窝招牌样式) -->
+  <view class="feed safe-bottom">
+    <view class="feed-col">
+      <view class="feed-card" wx:for="{{leftColumn}}" wx:key="id"
+        bindtap="onArticleTap" data-id="{{item.id}}">
+        <view class="feed-cover cover-{{item.cover}}" style="height: {{item.height}}rpx;">
+          <text class="feed-emoji">{{item.emoji}}</text>
+          <text class="feed-cate">{{item.category}}</text>
+        </view>
+        <view class="feed-body">
+          <view class="feed-title ellipsis-2">{{item.title}}</view>
+          <view class="feed-meta">
+            <view class="feed-author">
+              <text class="feed-avatar">{{item.avatar}}</text>
+              <text class="feed-name ellipsis">{{item.author}}</text>
+            </view>
+            <text class="feed-likes">❤️ {{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="feed-col">
+      <view class="feed-card" wx:for="{{rightColumn}}" wx:key="id"
+        bindtap="onArticleTap" data-id="{{item.id}}">
+        <view class="feed-cover cover-{{item.cover}}" style="height: {{item.height}}rpx;">
+          <text class="feed-emoji">{{item.emoji}}</text>
+          <text class="feed-cate">{{item.category}}</text>
+        </view>
+        <view class="feed-body">
+          <view class="feed-title ellipsis-2">{{item.title}}</view>
+          <view class="feed-meta">
+            <view class="feed-author">
+              <text class="feed-avatar">{{item.avatar}}</text>
+              <text class="feed-name ellipsis">{{item.author}}</text>
+            </view>
+            <text class="feed-likes">❤️ {{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

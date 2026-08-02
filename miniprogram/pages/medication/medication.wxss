@@ -1,0 +1,74 @@
+.page {
+  padding-top: 24rpx;
+}
+
+.period-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.period-emoji {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.period-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  flex: 1;
+}
+
+.med-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F2F3F5;
+}
+
+.med-row:last-of-type {
+  border-bottom: none;
+}
+
+.med-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.med-blue { background: #4A90E2; }
+.med-green { background: #00B578; }
+.med-red { background: #F53F3F; }
+.med-purple { background: #A18CD1; }
+
+.med-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.med-check {
+  padding: 8rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  background: #F2F3F5;
+  color: #86909C;
+  flex-shrink: 0;
+}
+
+.med-check-on {
+  background: #E3FCEF;
+  color: #00875A;
+  font-weight: 700;
+}
+
+.med-note {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #B37400;
+  background: #FFFBE6;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  line-height: 1.6;
+}

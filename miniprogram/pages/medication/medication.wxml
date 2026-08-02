@@ -1,0 +1,46 @@
+<view class="page safe-bottom">
+  <!-- 提醒开关 -->
+  <view class="card flex-between">
+    <view>
+      <view class="text-bold">🔔 用药提醒</view>
+      <view class="text-secondary">按时提醒服药,家人可远程查看</view>
+    </view>
+    <switch checked="{{remindOn}}" color="#FFB800" bindchange="onRemindToggle" />
+  </view>
+
+  <!-- 今日服药时间表 -->
+  <view class="section-title">今日服药时间表</view>
+  <view class="card" wx:for="{{schedule}}" wx:key="key" wx:for-item="period">
+    <view class="period-head">
+      <text class="period-emoji">{{period.emoji}}</text>
+      <text class="period-name">{{period.name}}</text>
+      <text class="text-secondary">{{period.items.length}} 种药</text>
+    </view>
+    <view class="med-row" wx:for="{{period.items}}" wx:key="id"
+      bindtap="onTakenTap" data-period="{{period.key}}" data-id="{{item.id}}">
+      <view class="med-dot med-{{item.color}}"></view>
+      <view class="flex-1">
+        <view class="med-name">{{item.name}}</view>
+        <view class="text-secondary">{{item.dosage}} · {{item.usage}}</view>
+      </view>
+      <view class="med-check {{taken[period.key + '_' + item.id] ? 'med-check-on' : ''}}">
+        {{taken[period.key + '_' + item.id] ? '✓ 已服' : '待服'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 全部药品 -->
+  <view class="section-title">当前用药清单</view>
+  <view class="card">
+    <view class="med-row" wx:for="{{medications}}" wx:key="id">
+      <view class="med-dot med-{{item.color}}"></view>
+      <view class="flex-1">
+        <view class="med-name">{{item.name}}</view>
+        <view class="text-secondary">{{item.dosage}} · {{item.usage}} · {{item.period}}</view>
+      </view>
+    </view>
+    <view class="med-note">
+      ⚠️ 用药方案请以医生处方为准,不要自行增减药量。如出现不适请及时就医。
+    </view>
+  </view>
+</view>

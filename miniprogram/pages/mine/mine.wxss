@@ -1,0 +1,121 @@
+/* 个人信息 */
+.profile {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 32rpx 100rpx;
+  margin-bottom: -56rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #B37400;
+  margin-right: 28rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.profile-name {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.profile-sub {
+  font-size: 26rpx;
+  color: #6B5A00;
+  margin-top: 8rpx;
+}
+
+.profile-arrow {
+  font-size: 48rpx;
+  color: #B37400;
+}
+
+/* 统计 */
+.stats {
+  display: flex;
+  padding: 32rpx 0;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.stat-name {
+  font-size: 24rpx;
+  color: #86909C;
+  margin-top: 4rpx;
+}
+
+/* 菜单 */
+.menu-card {
+  padding: 8rpx 28rpx;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 2rpx solid #F2F3F5;
+}
+
+.menu:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.menu-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #C9CDD4;
+}
+
+/* 家人 */
+.family-desc {
+  margin-bottom: 20rpx;
+  line-height: 1.7;
+}
+
+.family {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #F2F3F5;
+  margin-bottom: 8rpx;
+}
+
+.family-emoji {
+  font-size: 52rpx;
+  margin-right: 24rpx;
+}
+
+.card .btn-ghost {
+  margin-top: 20rpx;
+}
+
+.about {
+  text-align: center;
+  color: #B8BFC6;
+  font-size: 24rpx;
+  padding: 32rpx 0;
+}

@@ -1,0 +1,61 @@
+<view class="page safe-bottom">
+  <!-- 个人信息头部(马蜂窝风格黄色底) -->
+  <view class="profile brand-bg" bindtap="onProfileTap">
+    <view class="avatar">{{user && user.name ? user.name[0] : '👤'}}</view>
+    <view class="flex-1">
+      <view class="profile-name">{{user && user.name ? user.name : '点击完善健康档案'}}</view>
+      <view class="profile-sub">
+        {{user && user.age ? user.age + '岁 · ' + (user.chronic || '暂无慢病记录') : '记录病史,就诊更顺畅'}}
+      </view>
+    </view>
+    <text class="profile-arrow">›</text>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats card">
+    <view class="stat">
+      <view class="stat-num">{{stats.appointments}}</view>
+      <view class="stat-name">进行中预约</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.collected}}</view>
+      <view class="stat-name">收藏攻略</view>
+    </view>
+    <view class="stat">
+      <view class="stat-num">{{stats.family}}</view>
+      <view class="stat-name">绑定家人</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view class="menu" wx:for="{{menus}}" wx:key="name"
+      bindtap="onMenuTap" data-url="{{item.url}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <view class="flex-1">
+        <view class="menu-name">{{item.name}}</view>
+        <view class="text-secondary">{{item.desc}}</view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 家人协助 -->
+  <view class="section-title">👨‍👩‍👧 家人协助</view>
+  <view class="card">
+    <view class="text-secondary family-desc">
+      绑定家人后,子女可以远程帮您挂号缴费,实时查看就医进度和用药情况。
+    </view>
+    <view class="family" wx:for="{{family}}" wx:key="name">
+      <text class="family-emoji">{{item.emoji}}</text>
+      <view class="flex-1">
+        <view class="menu-name">{{item.name}}</view>
+        <view class="text-secondary">{{item.role}} · {{item.phone}}</view>
+      </view>
+      <text class="tag tag-green">已绑定</text>
+    </view>
+    <button class="btn-ghost" bindtap="onFamilyTap">+ 添加家人</button>
+  </view>
+
+  <view class="about" bindtap="onAboutTap">关于医路陪诊 · 免责声明</view>
+</view>

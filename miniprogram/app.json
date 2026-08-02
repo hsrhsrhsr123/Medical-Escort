@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/guide/guide",
+    "pages/appointment/appointment",
+    "pages/mine/mine",
+    "pages/hospital/hospital",
+    "pages/records/records",
+    "pages/guidance/guidance",
+    "pages/medication/medication",
+    "pages/article/article",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFE14D",
+    "navigationBarTitleText": "医路陪诊",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F8FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#A6AEB8",
+    "selectedColor": "#FF9C00",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/guide/guide",
+        "text": "智能导诊",
+        "iconPath": "images/guide.png",
+        "selectedIconPath": "images/guide-active.png"
+      },
+      {
+        "pagePath": "pages/appointment/appointment",
+        "text": "预约挂号",
+        "iconPath": "images/calendar.png",
+        "selectedIconPath": "images/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/mine.png",
+        "selectedIconPath": "images/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,65 @@
+<view class="page safe-bottom">
+  <view class="card">
+    <view class="form-item">
+      <view class="form-label">姓名 <text class="required">*</text></view>
+      <input class="form-input" value="{{form.name}}" data-field="name"
+        bindinput="onInput" placeholder="请输入姓名" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">年龄</view>
+      <input class="form-input" value="{{form.age}}" data-field="age"
+        bindinput="onInput" type="number" placeholder="请输入年龄" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">性别</view>
+      <view class="gender-group">
+        <view class="gender {{form.gender == '男' ? 'gender-active' : ''}}"
+          bindtap="onGenderTap" data-value="男">男</view>
+        <view class="gender {{form.gender == '女' ? 'gender-active' : ''}}"
+          bindtap="onGenderTap" data-value="女">女</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">手机号</view>
+      <input class="form-input" value="{{form.phone}}" data-field="phone"
+        bindinput="onInput" type="number" maxlength="11" placeholder="请输入手机号" />
+    </view>
+  </view>
+
+  <view class="section-title">病史信息</view>
+  <view class="card">
+    <view class="form-item">
+      <view class="form-label">慢性病史</view>
+      <input class="form-input" value="{{form.chronic}}" data-field="chronic"
+        bindinput="onInput" placeholder="例如:高血压、糖尿病" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">过敏史</view>
+      <input class="form-input" value="{{form.allergies}}" data-field="allergies"
+        bindinput="onInput" placeholder="例如:青霉素过敏" />
+    </view>
+  </view>
+
+  <view class="section-title">紧急联系人</view>
+  <view class="card">
+    <view class="form-item">
+      <view class="form-label">姓名</view>
+      <input class="form-input" value="{{form.emergencyName}}" data-field="emergencyName"
+        bindinput="onInput" placeholder="例如:女儿 张小华" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">电话</view>
+      <input class="form-input" value="{{form.emergencyPhone}}" data-field="emergencyPhone"
+        bindinput="onInput" type="number" maxlength="11" placeholder="紧急情况时联系" />
+    </view>
+  </view>
+
+  <view class="save-wrap">
+    <button class="btn-primary" bindtap="onSave" disabled="{{saving}}">
+      {{saving ? '保存中…' : '保存档案'}}
+    </button>
+  </view>
+</view>

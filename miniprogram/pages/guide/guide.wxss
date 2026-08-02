@@ -1,0 +1,149 @@
+.hero {
+  padding: 32rpx 40rpx 100rpx;
+  border-radius: 0 0 0 0;
+  margin-bottom: -60rpx;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.hero-desc {
+  font-size: 26rpx;
+  color: #6B5A00;
+  margin-top: 8rpx;
+}
+
+.label {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+/* 就诊人 */
+.patients {
+  display: flex;
+}
+
+.patient {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-right: 20rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #E5E6EB;
+  font-size: 28rpx;
+}
+
+.patient:last-child {
+  margin-right: 0;
+}
+
+.patient-active {
+  border-color: #FFD52D;
+  background: #FFFBE6;
+  font-weight: 700;
+}
+
+.patient-emoji {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.patient-age {
+  font-size: 22rpx;
+  color: #86909C;
+  margin-top: 4rpx;
+}
+
+/* 症状输入 */
+.symptom-input {
+  width: 100%;
+  min-height: 160rpx;
+  background: #F7F8FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+}
+
+.quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.quick-tag {
+  padding: 10rpx 24rpx;
+  background: #F2F3F5;
+  color: #4E5969;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.analyze-btn {
+  margin-top: 16rpx;
+}
+
+/* 结果 */
+.result-head {
+  display: flex;
+  align-items: center;
+  font-size: 32rpx;
+}
+
+.result-icon {
+  margin-right: 12rpx;
+}
+
+.urgency {
+  margin-left: auto;
+  font-size: 24rpx;
+}
+
+.result-dep {
+  background: #FFFBE6;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 24rpx 0;
+  text-align: center;
+}
+
+.dep-name {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #B37400;
+  margin-top: 6rpx;
+}
+
+.advice {
+  display: flex;
+  font-size: 26rpx;
+  color: #4E5969;
+  margin-bottom: 12rpx;
+}
+
+.advice-dot {
+  color: #FFB800;
+  margin-right: 12rpx;
+  font-weight: 700;
+}
+
+.result .btn-primary {
+  margin-top: 20rpx;
+}
+
+.emergency-btn {
+  background: #F53F3F;
+  color: #fff;
+}
+
+.disclaimer {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #B8BFC6;
+  line-height: 1.6;
+}

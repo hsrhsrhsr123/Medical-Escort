@@ -1,0 +1,58 @@
+<view class="page safe-bottom" wx:if="{{hospital}}">
+  <!-- 医院头图 -->
+  <view class="hosp-hero cover-{{hospital.cover}}">
+    <text class="hosp-hero-emoji">{{hospital.emoji}}</text>
+    <view class="hosp-hero-body">
+      <view class="hosp-hero-name">{{hospital.name}}</view>
+      <view class="hosp-hero-meta">{{hospital.level}} · ⭐ {{hospital.rating}} · 📍 {{hospital.distance}}</view>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="card">
+    <view class="hosp-tags">
+      <text class="tag tag-yellow" wx:for="{{hospital.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="hosp-intro">{{hospital.intro}}</view>
+    <view class="hosp-addr">🗺️ {{hospital.address}}</view>
+  </view>
+
+  <!-- 选择科室 -->
+  <view class="card">
+    <view class="label">① 选择科室</view>
+    <view class="deps">
+      <view wx:for="{{hospital.departments}}" wx:key="*this"
+        class="dep {{activeDepartment == item ? 'dep-active' : ''}}"
+        bindtap="onDepartmentTap" data-name="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择时间 -->
+  <view class="card">
+    <view class="label">② 选择就诊时间</view>
+    <view class="days">
+      <view wx:for="{{days}}" wx:key="date"
+        class="day {{activeDay == index ? 'day-active' : ''}}"
+        bindtap="onDayTap" data-index="{{index}}">
+        <view class="day-label">{{item.label}}</view>
+        <view class="day-week">{{item.week}}</view>
+      </view>
+    </view>
+    <view class="slots" wx:if="{{days.length}}">
+      <view wx:for="{{days[activeDay].slots}}" wx:key="period"
+        class="slot {{activeSlot == index ? 'slot-active' : ''}} {{item.remaining > 0 ? '' : 'slot-disabled'}}"
+        bindtap="onSlotTap" data-index="{{index}}">
+        <view class="slot-period">{{item.period}} {{item.time}}</view>
+        <view class="slot-remaining">余号 {{item.remaining}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="submit-wrap">
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '提交中…' : '确认预约'}}
+    </button>
+  </view>
+</view>

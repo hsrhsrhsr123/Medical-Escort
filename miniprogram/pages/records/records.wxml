@@ -1,0 +1,23 @@
+<view class="page safe-bottom">
+  <view wx:if="{{appointments.length}}">
+    <view class="card appt" wx:for="{{appointments}}" wx:key="id">
+      <view class="flex-between">
+        <text class="appt-hospital">{{item.hospital_name}}</text>
+        <text class="tag {{item.status == 'confirmed' ? 'tag-green' : 'tag-red'}}">{{item.statusText}}</text>
+      </view>
+      <view class="appt-dep">{{item.department}}</view>
+      <view class="appt-time">🗓️ {{item.dateLabel}} · {{item.period}} {{item.time}}</view>
+      <view class="appt-addr text-secondary">📍 {{item.hospital_address}}</view>
+      <view class="appt-actions" wx:if="{{item.status == 'confirmed'}}">
+        <button class="btn-ghost appt-btn" bindtap="onCancelTap" data-id="{{item.id}}">取消预约</button>
+        <button class="btn-primary appt-btn" bindtap="onGuidanceTap" data-id="{{item.id}}">就医指导</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-icon">🎫</view>
+    <view>还没有预约记录</view>
+    <button class="btn-primary empty-btn" bindtap="onGoBook">去预约挂号</button>
+  </view>
+</view>

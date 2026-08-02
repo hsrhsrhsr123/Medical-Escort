@@ -41,6 +41,11 @@
 
 ```
 medical-escort/
+├── miniprogram/            # 微信小程序 (新增,仿马蜂窝风格)
+│   ├── pages/                 # 页面(首页/智能导诊/预约挂号/我的 等 10 个页面)
+│   ├── utils/                 # 请求封装 + 内置演示数据
+│   ├── images/                # Tab 栏图标
+│   └── README.md              # 小程序使用说明
 ├── frontend/               # Vue 3 前端界面 (新增)
 │   ├── src/
 │   │   ├── views/             # 页面组件
@@ -283,9 +288,14 @@ curl -X POST "http://localhost:8000/api/medications/reminders" \
    - 健康数据记录
    - 长期病情跟踪
 
+### 微信小程序
+
+小程序位于 `miniprogram/` 目录,使用微信原生框架开发,界面仿马蜂窝小程序风格(黄色主视觉 + 瀑布流内容卡片)。用微信开发者工具导入 `miniprogram/` 目录即可运行,内置演示数据,无需启动后端。详见 [miniprogram/README.md](miniprogram/README.md)。
+
 ## 扩展功能（规划中）
 
-- [ ] 微信公众号/小程序接入
+- [x] 微信小程序接入（见 `miniprogram/` 目录）
+- [ ] 微信公众号接入
 - [ ] 语音识别和语音合成
 - [ ] 视频通话远程协助
 - [ ] 医院地图导航

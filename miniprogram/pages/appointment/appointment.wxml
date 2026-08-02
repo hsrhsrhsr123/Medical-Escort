@@ -1,0 +1,49 @@
+<view class="page safe-bottom">
+  <!-- 搜索区 -->
+  <view class="header brand-bg">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" value="{{keyword}}" bindinput="onKeywordInput"
+        bindconfirm="onSearchConfirm" confirm-type="search"
+        placeholder="搜索医院、科室" placeholder-class="search-ph" />
+      <text wx:if="{{keyword}}" class="search-go" bindtap="onSearchConfirm">搜索</text>
+    </view>
+  </view>
+
+  <!-- 科室筛选 -->
+  <scroll-view class="filters" scroll-x enable-flick>
+    <view class="filters-inner">
+      <view wx:for="{{filters}}" wx:key="*this"
+        class="filter {{activeFilter == index ? 'filter-active' : ''}}"
+        bindtap="onFilterTap" data-index="{{index}}">
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 医院列表 -->
+  <view wx:if="{{hospitals.length}}">
+    <view class="card hospital" wx:for="{{hospitals}}" wx:key="id"
+      bindtap="onHospitalTap" data-id="{{item.id}}">
+      <view class="hospital-cover cover-{{item.cover}}">{{item.emoji}}</view>
+      <view class="flex-1 hospital-info">
+        <view class="flex">
+          <text class="hospital-name ellipsis">{{item.name}}</text>
+          <text class="tag tag-blue">{{item.level}}</text>
+        </view>
+        <view class="hospital-meta">
+          ⭐ {{item.rating}} · 月预约 {{item.monthlyBookings}} 次 · 📍 {{item.distance}}
+        </view>
+        <view class="hospital-tags">
+          <text class="tag tag-yellow" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+        </view>
+      </view>
+      <text class="hospital-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    <view class="empty-icon">🏥</view>
+    <view>没有找到符合条件的医院</view>
+  </view>
+</view>

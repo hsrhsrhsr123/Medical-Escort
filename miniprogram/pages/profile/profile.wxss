@@ -1,0 +1,54 @@
+.page {
+  padding-top: 24rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #F2F3F5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 180rpx;
+  font-size: 30rpx;
+  color: #1F2329;
+  flex-shrink: 0;
+}
+
+.required {
+  color: #F53F3F;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 30rpx;
+}
+
+.gender-group {
+  display: flex;
+  flex: 1;
+}
+
+.gender {
+  padding: 10rpx 48rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #E5E6EB;
+  font-size: 28rpx;
+  margin-right: 24rpx;
+}
+
+.gender-active {
+  border-color: #FFD52D;
+  background: #FFFBE6;
+  color: #B37400;
+  font-weight: 700;
+}
+
+.save-wrap {
+  padding: 16rpx 24rpx;
+}

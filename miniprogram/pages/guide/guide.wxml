@@ -1,0 +1,64 @@
+<view class="page safe-bottom">
+  <!-- 顶部说明 -->
+  <view class="hero brand-bg">
+    <view class="hero-title">🧭 说说哪里不舒服</view>
+    <view class="hero-desc">AI 帮您分析症状,推荐就诊科室</view>
+  </view>
+
+  <!-- 就诊人 -->
+  <view class="card">
+    <view class="label">就诊人</view>
+    <view class="patients">
+      <view wx:for="{{patients}}" wx:key="key"
+        class="patient {{activePatient == index ? 'patient-active' : ''}}"
+        bindtap="onPatientTap" data-index="{{index}}">
+        <text class="patient-emoji">{{item.emoji}}</text>
+        <text>{{item.name}}</text>
+        <text class="patient-age">{{item.age}}岁</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 症状输入 -->
+  <view class="card">
+    <view class="label">症状描述</view>
+    <textarea class="symptom-input" value="{{symptoms}}" bindinput="onSymptomInput"
+      placeholder="例如:最近几天一直头晕,有时候还感觉胸闷…"
+      maxlength="200" auto-height />
+    <view class="quick-tags">
+      <view class="quick-tag" wx:for="{{quickTags}}" wx:key="*this"
+        bindtap="onTagTap" data-tag="{{item}}">{{item}}</view>
+    </view>
+    <button class="btn-primary analyze-btn" bindtap="onAnalyze" disabled="{{analyzing}}">
+      {{analyzing ? '正在分析…' : '开始智能分析'}}
+    </button>
+  </view>
+
+  <!-- 分析结果 -->
+  <view wx:if="{{result}}" class="card result">
+    <view class="result-head">
+      <text class="result-icon">📋</text>
+      <text class="text-bold">分析结果</text>
+      <text class="tag {{result.urgencyTag}} urgency">{{result.urgencyText}}</text>
+    </view>
+
+    <view class="result-dep">
+      <view class="text-secondary">推荐科室</view>
+      <view class="dep-name">{{result.department}}</view>
+    </view>
+
+    <view class="advice" wx:for="{{result.advices}}" wx:key="*this">
+      <text class="advice-dot">•</text>
+      <text class="flex-1">{{item}}</text>
+    </view>
+
+    <button wx:if="{{result.urgency != 'urgent'}}" class="btn-primary" bindtap="onBookTap">
+      去预约「{{result.department}}」
+    </button>
+    <button wx:else class="btn-primary emergency-btn" bindtap="onEmergencyCall">
+      🚨 情况紧急,立即拨打 120
+    </button>
+
+    <view class="disclaimer">{{result.disclaimer}}</view>
+  </view>
+</view>

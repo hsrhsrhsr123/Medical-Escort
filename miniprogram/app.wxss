@@ -1,0 +1,178 @@
+/* ============ 全局样式(马蜂窝风格) ============ */
+page {
+  background: #F7F8FA;
+  color: #1F2329;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  line-height: 1.6;
+}
+
+view, text, input, textarea, button {
+  box-sizing: border-box;
+}
+
+/* 品牌黄 */
+.brand-bg {
+  background: #FFE14D;
+}
+
+/* 通用卡片 */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 0 24rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 35, 41, 0.04);
+}
+
+/* 分区标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 28rpx 20rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.section-title::before {
+  content: '';
+  width: 8rpx;
+  height: 30rpx;
+  background: #FFD52D;
+  border-radius: 4rpx;
+  margin-right: 14rpx;
+}
+
+/* 标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #86909C;
+  background: #F2F3F5;
+  margin-right: 12rpx;
+}
+
+.tag-yellow {
+  color: #B37400;
+  background: #FFF3C2;
+}
+
+.tag-green {
+  color: #00875A;
+  background: #E3FCEF;
+}
+
+.tag-red {
+  color: #D93026;
+  background: #FDE8E7;
+}
+
+.tag-blue {
+  color: #1264A3;
+  background: #E4F0FA;
+}
+
+/* 主按钮(马蜂窝黄) */
+.btn-primary {
+  background: #FFD52D;
+  color: #1F2329;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 48rpx;
+  padding: 22rpx 0;
+  text-align: center;
+  border: none;
+  line-height: 1.5;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  background: #FFF0B3;
+  color: #B8BFC6;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: #1F2329;
+  font-size: 28rpx;
+  border-radius: 48rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  border: 2rpx solid #E5E6EB;
+  line-height: 1.5;
+}
+
+.btn-ghost::after {
+  border: none;
+}
+
+/* 文本工具类 */
+.text-secondary {
+  color: #86909C;
+  font-size: 24rpx;
+}
+
+.text-bold {
+  font-weight: 700;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 封面渐变占位图(代替真实图片) */
+.cover-0 { background: linear-gradient(135deg, #FFD86F, #FC6262); }
+.cover-1 { background: linear-gradient(135deg, #64B3F4, #C2E59C); }
+.cover-2 { background: linear-gradient(135deg, #A18CD1, #FBC2EB); }
+.cover-3 { background: linear-gradient(135deg, #F6D365, #FDA085); }
+.cover-4 { background: linear-gradient(135deg, #84FAB0, #8FD3F4); }
+.cover-5 { background: linear-gradient(135deg, #FF9A9E, #FECFEF); }
+
+/* 空状态 */
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+  color: #B8BFC6;
+}
+
+.empty-icon {
+  font-size: 88rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 底部安全区留白 */
+.safe-bottom {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
