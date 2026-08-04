@@ -1,0 +1,80 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.appt-card {
+  padding: @space-4;
+  margin-bottom: @space-3;
+}
+
+.appt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appt-time {
+  font-size: @font-md;
+  font-weight: 600;
+}
+
+.appt-status {
+  font-size: @font-xs;
+
+  &.status-booked {
+    color: @color-accent;
+  }
+
+  &.status-done {
+    color: @color-text-2;
+  }
+
+  &.status-canceled {
+    color: @color-text-3;
+  }
+}
+
+.appt-info {
+  margin-top: @space-2;
+  display: flex;
+  align-items: center;
+}
+
+.cat-tag {
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: @color-primary-light;
+  color: @color-primary;
+  font-size: 20rpx;
+  margin-right: @space-2;
+}
+
+.appt-person {
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.appt-foot {
+  margin-top: @space-3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cancel-btn {
+  padding: 8rpx 28rpx;
+  border-radius: @radius-btn;
+  border: 2rpx solid @color-danger;
+  color: @color-danger;
+  font-size: @font-xs;
+}
+
+.empty-btn {
+  margin-top: @space-3;
+  padding: 12rpx 48rpx;
+  border-radius: @radius-btn;
+  background: @color-primary;
+  color: #fff;
+  font-size: @font-sm;
+}

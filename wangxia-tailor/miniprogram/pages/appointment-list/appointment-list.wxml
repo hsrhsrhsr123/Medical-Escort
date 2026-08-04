@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="appt-card card" wx:for="{{list}}" wx:key="id">
+    <view class="appt-head">
+      <text class="appt-time">{{item.date}} {{item.time_slot}}</text>
+      <text class="appt-status status-{{item.status}}">{{item.statusLabel}}</text>
+    </view>
+    <view class="appt-info">
+      <text class="cat-tag">{{item.categoryLabel}}</text>
+      <text class="appt-person">{{item.name}} {{item.phone}}</text>
+    </view>
+    <view class="appt-foot" wx:if="{{item.status === 'booked'}}">
+      <view class="cancel-btn" data-id="{{item.id}}" bindtap="cancel">取消预约</view>
+    </view>
+  </view>
+
+  <c-empty wx:if="{{loaded && !list.length}}" text="暂无量体预约" icon="calendar-o">
+    <view class="empty-btn" bindtap="goCreate">去预约</view>
+  </c-empty>
+</view>

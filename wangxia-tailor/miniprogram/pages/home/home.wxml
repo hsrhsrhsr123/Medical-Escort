@@ -1,0 +1,107 @@
+<view class="page">
+  <!-- 1. 品牌 banner -->
+  <view class="banner">
+    <view class="banner-name">王霞制衣</view>
+    <view class="banner-slogan">{{slogan}}</view>
+    <view class="banner-btn" bindtap="goAppointment">预约量体</view>
+  </view>
+
+  <!-- 2. 三大服务入口 -->
+  <view class="service-row">
+    <view
+      class="service-card card"
+      wx:for="{{services}}"
+      wx:key="key"
+      data-category="{{item.key}}"
+      bindtap="goCreate"
+    >
+      <view class="service-icon">
+        <van-icon name="{{item.icon}}" size="26px" color="#175E54" />
+      </view>
+      <view class="service-name">{{item.name}}</view>
+      <view class="service-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 3. 四宫格 -->
+  <view class="grid card">
+    <view
+      class="grid-item"
+      wx:for="{{grid}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onGrid"
+    >
+      <van-icon name="{{item.icon}}" size="24px" color="#C9A468" />
+      <text class="grid-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 4. 定制案例横滑区 -->
+  <view class="section-head">
+    <text class="section-title">定制案例</text>
+    <view class="section-more" bindtap="goMoreCases">
+      更多
+      <van-icon name="arrow" size="12px" />
+    </view>
+  </view>
+  <scroll-view class="case-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="case-track">
+      <view
+        class="case-card"
+        wx:for="{{cases}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goCase"
+      >
+        <!-- MVP 阶段用色块占位封面图 -->
+        <view class="case-cover" style="background: {{item.cover_color}};">
+          <image
+            wx:if="{{item.cover}}"
+            src="{{item.cover}}"
+            mode="aspectFill"
+            class="case-cover-img"
+          />
+        </view>
+        <view class="case-title">{{item.title}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 5. 最近订单条 -->
+  <view class="order-strip card" wx:if="{{currentOrder}}" bindtap="goCurrentOrder">
+    <view class="order-strip-left">
+      <view class="order-strip-title">
+        进行中订单
+        <c-status-tag status="{{currentOrder.status}}" />
+      </view>
+      <view class="order-strip-desc">{{currentOrder.statusDesc}}</view>
+    </view>
+    <van-icon name="arrow" color="#999999" />
+  </view>
+  <view class="order-strip card" wx:elif="{{loaded}}" bindtap="goOrderCreate">
+    <view class="order-strip-left">
+      <view class="order-strip-title">暂无订单</view>
+      <view class="order-strip-desc">定制 / 改衣 / 护理,去下一单</view>
+    </view>
+    <view class="order-strip-action">去下单</view>
+  </view>
+
+  <!-- 6. 门店信息卡 -->
+  <view class="store card">
+    <view class="store-name">{{store.name}}</view>
+    <view class="store-addr">{{store.address}}</view>
+    <view class="store-actions">
+      <view class="store-btn" bindtap="callStore">
+        <van-icon name="phone-o" size="16px" />
+        <text>电话咨询</text>
+      </view>
+      <view class="store-btn" bindtap="openMap">
+        <van-icon name="location-o" size="16px" />
+        <text>地图导航</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-bottom-space" />
+</view>

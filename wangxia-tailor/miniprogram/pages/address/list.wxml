@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="a-card card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goEdit">
+    <view class="a-head">
+      <text class="a-receiver">{{item.receiver}}</text>
+      <text class="a-phone">{{item.phone}}</text>
+      <text class="default-tag" wx:if="{{item.is_default}}">默认</text>
+    </view>
+    <view class="a-detail">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</view>
+    <view class="a-foot" wx:if="{{!item.is_default}}">
+      <view class="set-default" data-id="{{item.id}}" catchtap="setDefault">设为默认</view>
+    </view>
+  </view>
+
+  <c-empty wx:if="{{loaded && !list.length}}" text="还没有收货地址" icon="location-o" />
+
+  <view class="bottom-space" />
+</view>
+
+<view class="submit-bar">
+  <button class="btn-primary submit-btn" hover-class="btn-hover" bindtap="goEdit">
+    新建收货地址
+  </button>
+</view>

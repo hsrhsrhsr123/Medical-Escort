@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="m-card card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goEdit">
+    <view class="m-head">
+      <view class="m-label">
+        {{item.label}}
+        <text class="default-tag" wx:if="{{item.is_default}}">默认</text>
+      </view>
+      <van-icon name="edit" size="16px" color="#999999" />
+    </view>
+    <view class="m-summary">{{item.summary}}</view>
+    <view class="m-foot" wx:if="{{!item.is_default}}">
+      <view class="set-default" data-id="{{item.id}}" catchtap="setDefault">设为默认</view>
+    </view>
+  </view>
+
+  <c-empty wx:if="{{loaded && !list.length}}" text="还没有尺寸档案" icon="notes-o" />
+
+  <view class="bottom-space" />
+</view>
+
+<view class="submit-bar">
+  <button class="btn-primary submit-btn" hover-class="btn-hover" bindtap="goEdit">
+    新建尺寸档案
+  </button>
+</view>

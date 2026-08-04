@@ -1,0 +1,238 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.block {
+  padding: @space-4;
+  margin-bottom: @space-3;
+}
+
+.block-title {
+  font-size: @font-md;
+  font-weight: 600;
+  margin-bottom: @space-3;
+}
+
+.block-tip {
+  font-size: @font-xs;
+  font-weight: 400;
+  color: @color-text-3;
+  margin-left: @space-2;
+}
+
+// 服务类型 segment
+.seg {
+  display: flex;
+  background: @color-bg;
+  border-radius: @radius-btn;
+  padding: 6rpx;
+}
+
+.seg-item {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: @radius-btn;
+  font-size: @font-sm;
+  color: @color-text-2;
+
+  &.active {
+    background: @color-primary;
+    color: #fff;
+    font-weight: 500;
+  }
+}
+
+// 照片网格
+.img-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: @space-2;
+}
+
+.img-cell {
+  position: relative;
+  width: 196rpx;
+  height: 196rpx;
+}
+
+.img-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+  background: @color-bg;
+}
+
+.img-del {
+  position: absolute;
+  right: -12rpx;
+  top: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-add {
+  width: 196rpx;
+  height: 196rpx;
+  border-radius: 12rpx;
+  border: 2rpx dashed #D5D8D8;
+  background: @color-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  color: @color-text-3;
+  font-size: 22rpx;
+}
+
+// 单选行
+.radio-row {
+  display: flex;
+  padding: @space-3 0;
+  border-bottom: 2rpx solid @color-line;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.radio {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  margin-top: 4rpx;
+  border-radius: 50%;
+  border: 3rpx solid #C5C9C8;
+
+  &.checked {
+    border-color: @color-primary;
+    background: radial-gradient(circle, @color-primary 0 10rpx, transparent 11rpx);
+  }
+}
+
+.radio-body {
+  flex: 1;
+  margin-left: @space-3;
+}
+
+.radio-label {
+  font-size: @font-sm;
+  color: @color-text;
+}
+
+.radio-tip {
+  margin-top: @space-1;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.radio-extra {
+  margin-top: @space-2;
+}
+
+// 选择器
+.picker-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: @color-bg;
+  border-radius: 12rpx;
+  padding: @space-2 @space-3;
+}
+
+.picker-text {
+  flex: 1;
+  font-size: @font-sm;
+  color: @color-text;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &.placeholder {
+    color: @color-text-3;
+  }
+}
+
+// 手动填写尺寸
+.manual-grid {
+  margin-top: @space-2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: @space-2;
+}
+
+.manual-item {
+  width: calc(50% - @space-1);
+  display: flex;
+  align-items: center;
+  background: @color-bg;
+  border-radius: 12rpx;
+  padding: @space-2 @space-3;
+}
+
+.manual-label {
+  width: 88rpx;
+  font-size: @font-xs;
+  color: @color-text-2;
+}
+
+.manual-input {
+  flex: 1;
+  font-size: @font-sm;
+  min-height: 40rpx;
+}
+
+.manual-unit {
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+// 备注
+.remark {
+  width: 100%;
+  height: 160rpx;
+  background: @color-bg;
+  border-radius: 12rpx;
+  padding: @space-2 @space-3;
+  font-size: @font-sm;
+}
+
+.remark-placeholder {
+  color: @color-text-3;
+}
+
+.remark-count {
+  margin-top: @space-1;
+  text-align: right;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+// 底部提交
+.submit-space {
+  height: 160rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: @space-2 @space-3 calc(@space-2 + env(safe-area-inset-bottom));
+  background: @color-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.submit-btn {
+  width: 100%;
+}

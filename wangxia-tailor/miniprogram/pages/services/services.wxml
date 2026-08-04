@@ -1,0 +1,56 @@
+<view class="page">
+  <!-- 顶部 segment -->
+  <view class="seg">
+    <view
+      class="seg-item {{seg === 'price' ? 'active' : ''}}"
+      data-seg="price"
+      bindtap="onSeg"
+    >价目参考</view>
+    <view
+      class="seg-item {{seg === 'cases' ? 'active' : ''}}"
+      data-seg="cases"
+      bindtap="onSeg"
+    >定制案例</view>
+  </view>
+
+  <!-- 价目参考 -->
+  <block wx:if="{{seg === 'price'}}">
+    <view class="group card" wx:for="{{groups}}" wx:key="category" wx:for-item="group">
+      <view class="group-title">{{group.label}}</view>
+      <view class="price-row" wx:for="{{group.items}}" wx:key="id">
+        <view class="price-info">
+          <view class="price-name">{{item.name}}</view>
+          <view class="price-note">{{item.price_note}}</view>
+        </view>
+        <view class="price-num price">¥{{item.base_price}} 起</view>
+      </view>
+    </view>
+    <view class="price-tip">以上为参考价,实际以店主沟通报价为准</view>
+  </block>
+
+  <!-- 定制案例:两列瀑布 -->
+  <block wx:if="{{seg === 'cases'}}">
+    <view class="waterfall">
+      <view class="col" wx:for="{{caseCols}}" wx:key="index" wx:for-item="col">
+        <view
+          class="case-card card"
+          wx:for="{{col}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goCase"
+        >
+          <view class="case-cover" style="background: {{item.cover_color}};">
+            <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="case-img" />
+          </view>
+          <view class="case-body">
+            <view class="case-title">{{item.title}}</view>
+            <view class="case-desc">{{item.description}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <c-empty wx:if="{{loaded && !caseCols[0].length}}" text="案例整理中" icon="photo-o" />
+  </block>
+
+  <view class="bottom-space" />
+</view>

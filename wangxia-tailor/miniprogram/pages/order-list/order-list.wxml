@@ -1,0 +1,46 @@
+<view class="tabs">
+  <view
+    wx:for="{{tabs}}"
+    wx:key="key"
+    class="tab {{activeKey === item.key ? 'active' : ''}}"
+    data-key="{{item.key}}"
+    bindtap="onTab"
+  >{{item.label}}</view>
+</view>
+
+<view class="list">
+  <view
+    class="order-card card"
+    wx:for="{{orders}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="goDetail"
+  >
+    <view class="order-head">
+      <text class="order-no">{{item.order_no}}</text>
+      <c-status-tag status="{{item.status}}" />
+    </view>
+    <view class="order-body">
+      <view class="order-thumb" wx:if="{{item.images.length}}">
+        <image src="{{item.images[0]}}" mode="aspectFill" class="thumb-img" />
+      </view>
+      <view class="order-thumb placeholder" wx:else>
+        <van-icon name="photo-o" size="22px" color="#C0C4C3" />
+      </view>
+      <view class="order-info">
+        <view class="order-line">
+          <text class="cat-tag">{{item.categoryLabel}}</text>
+          <text class="order-remark">{{item.remark || '无备注'}}</text>
+        </view>
+        <view class="order-time">{{item.createdLabel}}</view>
+      </view>
+      <view class="order-quote price" wx:if="{{item.quoteLabel}}">{{item.quoteLabel}}</view>
+    </view>
+  </view>
+
+  <c-empty wx:if="{{loaded && !orders.length}}" text="暂无相关订单">
+    <view class="empty-btn" bindtap="goCreate">去下单</view>
+  </c-empty>
+</view>
+
+<view class="bottom-space" />

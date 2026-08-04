@@ -1,0 +1,139 @@
+@import '../../styles/tokens.less';
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  background: @color-card;
+  padding: 0 @space-2;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: @space-3 0;
+  font-size: @font-sm;
+  color: @color-text-2;
+  position: relative;
+
+  &.active {
+    color: @color-primary;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 8rpx;
+      width: 40rpx;
+      height: 6rpx;
+      border-radius: 3rpx;
+      background: @color-primary;
+    }
+  }
+}
+
+.list {
+  padding: @space-3;
+}
+
+.order-card {
+  padding: @space-3 @space-4;
+  margin-bottom: @space-3;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: @space-2;
+  border-bottom: 2rpx solid @color-line;
+}
+
+.order-no {
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.order-body {
+  display: flex;
+  align-items: center;
+  padding-top: @space-3;
+}
+
+.order-thumb {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &.placeholder {
+    background: @color-bg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  background: @color-bg;
+}
+
+.order-info {
+  flex: 1;
+  margin-left: @space-3;
+  overflow: hidden;
+}
+
+.order-line {
+  display: flex;
+  align-items: center;
+}
+
+.cat-tag {
+  flex-shrink: 0;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: @color-primary-light;
+  color: @color-primary;
+  font-size: 20rpx;
+  margin-right: @space-2;
+}
+
+.order-remark {
+  flex: 1;
+  font-size: @font-sm;
+  color: @color-text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-time {
+  margin-top: @space-1;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.order-quote {
+  margin-left: @space-2;
+  font-size: @font-md;
+}
+
+.empty-btn {
+  margin-top: @space-3;
+  padding: 12rpx 48rpx;
+  border-radius: @radius-btn;
+  background: @color-primary;
+  color: #fff;
+  font-size: @font-sm;
+}
+
+.bottom-space {
+  height: 180rpx;
+}

@@ -1,0 +1,202 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.status-hero {
+  border-radius: @radius-card;
+  background: linear-gradient(135deg, @color-primary-dark, @color-primary);
+  color: #fff;
+  padding: @space-4 @space-5;
+  margin-bottom: @space-3;
+}
+
+.status-name {
+  font-size: @font-lg;
+  font-weight: 700;
+}
+
+.status-desc {
+  margin-top: 6rpx;
+  font-size: @font-xs;
+  opacity: 0.85;
+}
+
+.status-quote {
+  margin-top: @space-3;
+  font-size: @font-sm;
+}
+
+.quote-num {
+  color: @color-accent;
+  font-size: @font-lg;
+  font-weight: 700;
+  margin-left: @space-1;
+}
+
+.block {
+  padding: @space-4;
+  margin-bottom: @space-3;
+}
+
+.block-title {
+  font-size: @font-md;
+  font-weight: 600;
+  margin-bottom: @space-3;
+}
+
+// 时间线
+.timeline {
+  padding-left: 8rpx;
+}
+
+.tl-item {
+  position: relative;
+  padding-left: @space-4;
+  padding-bottom: @space-4;
+  border-left: 2rpx solid @color-line;
+
+  &:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+}
+
+.tl-dot {
+  position: absolute;
+  left: -10rpx;
+  top: 6rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #D5D8D8;
+}
+
+.tl-item.current {
+  .tl-dot {
+    background: @color-primary;
+    box-shadow: 0 0 0 6rpx @color-primary-light;
+  }
+
+  .tl-label {
+    color: @color-primary;
+    font-weight: 600;
+  }
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tl-label {
+  font-size: @font-sm;
+  color: @color-text;
+}
+
+.tl-time {
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.tl-note {
+  margin-top: 4rpx;
+  font-size: @font-xs;
+  color: @color-text-2;
+}
+
+// 照片
+.img-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: @space-2;
+}
+
+.img-thumb {
+  width: 196rpx;
+  height: 196rpx;
+  border-radius: 12rpx;
+  background: @color-bg;
+}
+
+// 尺寸
+.size-appt {
+  display: flex;
+  align-items: center;
+  gap: @space-2;
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.kv-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kv {
+  width: 33.33%;
+  padding: @space-1 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kv-label {
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.kv-value {
+  font-size: @font-sm;
+  color: @color-text;
+}
+
+// 订单信息
+.info-row {
+  display: flex;
+  padding: @space-2 0;
+  font-size: @font-sm;
+}
+
+.info-label {
+  width: 160rpx;
+  flex-shrink: 0;
+  color: @color-text-3;
+}
+
+.info-value {
+  flex: 1;
+  color: @color-text;
+  word-break: break-all;
+}
+
+.copy {
+  margin-left: @space-2;
+  color: @color-primary;
+  font-size: @font-xs;
+}
+
+.bottom-space {
+  height: 160rpx;
+}
+
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: @space-3;
+  padding: @space-2 @space-3 calc(@space-2 + env(safe-area-inset-bottom));
+  background: @color-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  flex: 1;
+
+  &.main {
+    flex: 2;
+  }
+}

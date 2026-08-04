@@ -1,0 +1,96 @@
+<!-- 成功页态 -->
+<view class="page success-page" wx:if="{{success}}">
+  <view class="success-icon">
+    <van-icon name="success" size="48px" color="#FFFFFF" />
+  </view>
+  <view class="success-title">预约成功</view>
+  <view class="success-card card">
+    <view class="s-row"><text class="s-label">到店时间</text><text>{{success.date}}({{success.week}}){{success.time_slot}}</text></view>
+    <view class="s-row"><text class="s-label">服务类型</text><text>{{success.categoryLabel}}</text></view>
+    <view class="s-row"><text class="s-label">预约人</text><text>{{success.name}}</text></view>
+    <view class="s-row"><text class="s-label">手机号</text><text>{{success.phone}}</text></view>
+  </view>
+  <button class="btn-primary success-btn" hover-class="btn-hover" bindtap="subscribeRemind">
+    订阅到店提醒
+  </button>
+  <view class="success-links">
+    <view class="link" bindtap="goMyAppointments">查看我的预约</view>
+    <view class="link" bindtap="goHome">返回首页</view>
+  </view>
+</view>
+
+<!-- 预约表单 -->
+<view class="page" wx:else>
+  <!-- 1. 日期横滑 -->
+  <view class="card block">
+    <view class="block-title">选择日期</view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="day-scroll">
+      <view class="day-track">
+        <view
+          wx:for="{{days}}"
+          wx:key="date"
+          class="day-cell {{dayIndex === index ? 'active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onPickDay"
+        >
+          <text class="day-week">{{item.week}}</text>
+          <text class="day-date">{{item.day}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 2. 时段网格 -->
+  <view class="card block">
+    <view class="block-title">选择时段</view>
+    <view class="slot-grid">
+      <view
+        wx:for="{{slots}}"
+        wx:key="time_slot"
+        class="slot {{item.full ? 'full' : ''}} {{slotIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onPickSlot"
+      >{{item.time_slot}}</view>
+    </view>
+    <view class="slot-tip">灰色时段已约满</view>
+  </view>
+
+  <!-- 3. 服务类型与联系人 -->
+  <view class="card block">
+    <view class="block-title">预约信息</view>
+    <view class="seg">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="seg-item {{category === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onCategory"
+      >{{item.label}}</view>
+    </view>
+    <view class="form-row">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请填写姓名" value="{{name}}" bindinput="onName" />
+    </view>
+    <view class="form-row">
+      <text class="form-label">手机号</text>
+      <input
+        class="form-input"
+        type="number"
+        maxlength="11"
+        placeholder="请填写手机号"
+        value="{{phone}}"
+        bindinput="onPhone"
+      />
+    </view>
+  </view>
+
+  <view class="submit-space" />
+</view>
+
+<view class="submit-bar" wx:if="{{!success}}">
+  <button
+    class="btn-primary submit-btn {{submitting ? 'disabled' : ''}}"
+    hover-class="btn-hover"
+    bindtap="submit"
+  >{{submitting ? '提交中…' : '提交预约'}}</button>
+</view>

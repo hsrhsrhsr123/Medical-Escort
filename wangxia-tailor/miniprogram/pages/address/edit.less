@@ -1,0 +1,85 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.block {
+  padding: @space-2 @space-4;
+  margin-bottom: @space-3;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: @space-3 0;
+  border-bottom: 2rpx solid @color-line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.align-top {
+    align-items: flex-start;
+  }
+}
+
+.form-label {
+  width: 160rpx;
+  flex-shrink: 0;
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.form-input {
+  flex: 1;
+  font-size: @font-sm;
+}
+
+.region-value {
+  display: flex;
+  align-items: center;
+  gap: @space-1;
+  font-size: @font-sm;
+  color: @color-text;
+
+  &.placeholder {
+    color: @color-text-3;
+  }
+}
+
+.form-textarea {
+  flex: 1;
+  height: 120rpx;
+  font-size: @font-sm;
+}
+
+.danger-zone {
+  display: flex;
+  justify-content: center;
+  margin-top: @space-2;
+}
+
+.delete-btn {
+  color: @color-danger;
+  font-size: @font-sm;
+  padding: @space-2 @space-4;
+}
+
+.bottom-space {
+  height: 160rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: @space-2 @space-3 calc(@space-2 + env(safe-area-inset-bottom));
+  background: @color-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.submit-btn {
+  width: 100%;
+}

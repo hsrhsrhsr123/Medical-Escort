@@ -1,0 +1,141 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+// 用户卡
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: @space-4;
+}
+
+.avatar-btn {
+  padding: 0;
+  margin: 0;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  line-height: 1;
+  flex-shrink: 0;
+
+  &::after {
+    border: none;
+  }
+}
+
+.avatar-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, @color-primary-dark, @color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: @space-3;
+}
+
+.nickname-input {
+  font-size: @font-md;
+  font-weight: 600;
+}
+
+.user-phone {
+  margin-top: 4rpx;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.save-btn {
+  padding: 10rpx 32rpx;
+  border-radius: @radius-btn;
+  background: @color-primary;
+  color: #fff;
+  font-size: @font-xs;
+}
+
+// 订单四宫格
+.order-grid {
+  margin-top: @space-3;
+  display: flex;
+  padding: @space-4 0;
+}
+
+.og-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: @space-1;
+  font-size: @font-xs;
+  color: @color-text-2;
+}
+
+.og-icon {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -10rpx;
+  right: -18rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 6rpx;
+  border-radius: 15rpx;
+  background: @color-danger;
+  color: #fff;
+  font-size: 18rpx;
+  line-height: 30rpx;
+  text-align: center;
+}
+
+// 功能列表
+.cell-group {
+  margin-top: @space-3;
+  padding: 0 @space-4;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: @space-2;
+  padding: @space-3 0;
+  border-bottom: 2rpx solid @color-line;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.disabled .cell-title {
+    color: @color-text-3;
+  }
+}
+
+.cell-title {
+  flex: 1;
+  font-size: @font-sm;
+  color: @color-text;
+}
+
+.cell-tip {
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.bottom-space {
+  height: 180rpx;
+}

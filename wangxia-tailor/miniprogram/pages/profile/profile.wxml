@@ -1,0 +1,92 @@
+<view class="page">
+  <!-- 头像昵称(合规采集:chooseAvatar + type=nickname) -->
+  <view class="user-card card">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image wx:if="{{avatar}}" src="{{avatar}}" mode="aspectFill" class="avatar-img" />
+      <view wx:else class="avatar-placeholder">
+        <van-icon name="user-o" size="28px" color="#FFFFFF" />
+      </view>
+    </button>
+    <view class="user-info">
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="点击设置昵称"
+        value="{{nickname}}"
+        bindinput="onNickname"
+      />
+      <view class="user-phone" wx:if="{{user && user.phone}}">{{user.phone}}</view>
+    </view>
+    <view class="save-btn" wx:if="{{dirty}}" bindtap="saveProfile">
+      {{saving ? '保存中' : '保存'}}
+    </view>
+  </view>
+
+  <!-- 订单四宫格 -->
+  <view class="order-grid card">
+    <view class="og-item" data-tab="pending" bindtap="goOrders">
+      <view class="og-icon">
+        <van-icon name="clock-o" size="24px" color="#175E54" />
+        <view class="badge" wx:if="{{counts.pending}}">{{counts.pending}}</view>
+      </view>
+      <text>待确认</text>
+    </view>
+    <view class="og-item" data-tab="processing" bindtap="goOrders">
+      <view class="og-icon">
+        <van-icon name="brush-o" size="24px" color="#175E54" />
+        <view class="badge" wx:if="{{counts.processing}}">{{counts.processing}}</view>
+      </view>
+      <text>进行中</text>
+    </view>
+    <view class="og-item" data-tab="ready" bindtap="goOrders">
+      <view class="og-icon">
+        <van-icon name="bag-o" size="24px" color="#175E54" />
+        <view class="badge" wx:if="{{counts.ready}}">{{counts.ready}}</view>
+      </view>
+      <text>待取衣</text>
+    </view>
+    <view class="og-item" data-tab="done" bindtap="goOrders">
+      <view class="og-icon">
+        <van-icon name="checked" size="24px" color="#175E54" />
+        <view class="badge" wx:if="{{counts.done}}">{{counts.done}}</view>
+      </view>
+      <text>已完成</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="cell-group card">
+    <view class="cell" bindtap="goMeasurements">
+      <van-icon name="notes-o" size="18px" color="#175E54" />
+      <text class="cell-title">尺寸档案</text>
+      <van-icon name="arrow" size="14px" color="#C0C4C3" />
+    </view>
+    <view class="cell" bindtap="goAddresses">
+      <van-icon name="location-o" size="18px" color="#175E54" />
+      <text class="cell-title">收货地址</text>
+      <van-icon name="arrow" size="14px" color="#C0C4C3" />
+    </view>
+    <view class="cell" bindtap="goAppointments">
+      <van-icon name="calendar-o" size="18px" color="#175E54" />
+      <text class="cell-title">我的预约</text>
+      <van-icon name="arrow" size="14px" color="#C0C4C3" />
+    </view>
+    <view class="cell" bindtap="callStore">
+      <van-icon name="phone-o" size="18px" color="#175E54" />
+      <text class="cell-title">联系门店</text>
+      <van-icon name="arrow" size="14px" color="#C0C4C3" />
+    </view>
+    <view class="cell disabled" bindtap="comingSoon">
+      <van-icon name="coupon-o" size="18px" color="#C0C4C3" />
+      <text class="cell-title">积分与优惠券</text>
+      <text class="cell-tip">敬请期待</text>
+    </view>
+    <view class="cell" bindtap="about">
+      <van-icon name="shop-o" size="18px" color="#175E54" />
+      <text class="cell-title">关于王霞制衣</text>
+      <van-icon name="arrow" size="14px" color="#C0C4C3" />
+    </view>
+  </view>
+
+  <view class="bottom-space" />
+</view>

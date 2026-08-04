@@ -1,0 +1,32 @@
+<view class="page" wx:if="{{item}}">
+  <!-- 多图 swiper(MVP 用色块占位) -->
+  <swiper
+    class="swiper"
+    indicator-dots
+    indicator-active-color="#175E54"
+    circular
+  >
+    <swiper-item wx:for="{{item.images}}" wx:key="index">
+      <view class="slide" style="background: {{item.image_colors[index] || item.cover_color}};">
+        <image wx:if="{{item.images[index]}}" src="{{item.images[index]}}" mode="aspectFill" class="slide-img" />
+        <text wx:else class="slide-hint">案例图 {{index + 1}}(占位)</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="body card">
+    <view class="head">
+      <view class="title">{{item.title}}</view>
+      <text class="cat-tag">{{categoryLabel}}</text>
+    </view>
+    <view class="desc">{{item.description}}</view>
+  </view>
+
+  <view class="bottom-space" />
+</view>
+
+<view class="submit-bar" wx:if="{{item}}">
+  <button class="btn-primary submit-btn" hover-class="btn-hover" bindtap="goCreate">
+    预约同款
+  </button>
+</view>

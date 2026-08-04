@@ -1,0 +1,73 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.a-card {
+  padding: @space-4;
+  margin-bottom: @space-3;
+}
+
+.a-head {
+  display: flex;
+  align-items: center;
+}
+
+.a-receiver {
+  font-size: @font-md;
+  font-weight: 600;
+}
+
+.a-phone {
+  margin-left: @space-3;
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.default-tag {
+  margin-left: @space-2;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: @color-accent-light;
+  color: @color-accent;
+  font-size: 20rpx;
+}
+
+.a-detail {
+  margin-top: @space-2;
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.a-foot {
+  margin-top: @space-3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.set-default {
+  padding: 8rpx 28rpx;
+  border-radius: @radius-btn;
+  border: 2rpx solid @color-primary;
+  color: @color-primary;
+  font-size: @font-xs;
+}
+
+.bottom-space {
+  height: 160rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: @space-2 @space-3 calc(@space-2 + env(safe-area-inset-bottom));
+  background: @color-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.submit-btn {
+  width: 100%;
+}

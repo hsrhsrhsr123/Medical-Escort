@@ -1,0 +1,218 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.block {
+  padding: @space-4;
+  margin-bottom: @space-3;
+}
+
+.block-title {
+  font-size: @font-md;
+  font-weight: 600;
+  margin-bottom: @space-3;
+}
+
+// 日期横滑
+.day-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.day-track {
+  display: inline-flex;
+  gap: @space-2;
+}
+
+.day-cell {
+  width: 128rpx;
+  padding: @space-2 0;
+  border-radius: 12rpx;
+  background: @color-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+
+  &.active {
+    background: @color-primary;
+
+    .day-week,
+    .day-date {
+      color: #fff;
+    }
+  }
+}
+
+.day-week {
+  font-size: @font-xs;
+  color: @color-text-2;
+}
+
+.day-date {
+  font-size: @font-sm;
+  font-weight: 600;
+  color: @color-text;
+}
+
+// 时段网格
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: @space-2;
+}
+
+.slot {
+  width: calc((100% - @space-2 * 2) / 3);
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 12rpx;
+  background: @color-bg;
+  font-size: @font-xs;
+  color: @color-text;
+
+  &.active {
+    background: @color-primary;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  &.full {
+    background: #EFEFEF;
+    color: #C0C4C3;
+  }
+}
+
+.slot-tip {
+  margin-top: @space-2;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+// 表单
+.seg {
+  display: flex;
+  background: @color-bg;
+  border-radius: @radius-btn;
+  padding: 6rpx;
+  margin-bottom: @space-3;
+}
+
+.seg-item {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border-radius: @radius-btn;
+  font-size: @font-sm;
+  color: @color-text-2;
+
+  &.active {
+    background: @color-primary;
+    color: #fff;
+    font-weight: 500;
+  }
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: @space-3 0;
+  border-bottom: 2rpx solid @color-line;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.form-label {
+  width: 140rpx;
+  font-size: @font-sm;
+  color: @color-text-2;
+}
+
+.form-input {
+  flex: 1;
+  font-size: @font-sm;
+}
+
+// 提交栏
+.submit-space {
+  height: 160rpx;
+}
+
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: @space-2 @space-3 calc(@space-2 + env(safe-area-inset-bottom));
+  background: @color-card;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.submit-btn {
+  width: 100%;
+}
+
+// 成功页态
+.success-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 96rpx;
+}
+
+.success-icon {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: @color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(23, 94, 84, 0.3);
+}
+
+.success-title {
+  margin-top: @space-3;
+  font-size: @font-lg;
+  font-weight: 600;
+}
+
+.success-card {
+  width: 100%;
+  margin-top: @space-4;
+  padding: @space-4;
+}
+
+.s-row {
+  display: flex;
+  justify-content: space-between;
+  padding: @space-2 0;
+  font-size: @font-sm;
+}
+
+.s-label {
+  color: @color-text-3;
+}
+
+.success-btn {
+  margin-top: @space-5;
+  width: 100%;
+}
+
+.success-links {
+  margin-top: @space-4;
+  display: flex;
+  gap: @space-6;
+}
+
+.link {
+  font-size: @font-sm;
+  color: @color-primary;
+}

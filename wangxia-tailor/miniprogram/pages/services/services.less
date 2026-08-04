@@ -1,0 +1,135 @@
+@import '../../styles/tokens.less';
+
+.page {
+  padding: @space-3;
+}
+
+.seg {
+  display: flex;
+  background: @color-card;
+  border-radius: @radius-btn;
+  padding: 6rpx;
+  box-shadow: @shadow-card;
+}
+
+.seg-item {
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: @radius-btn;
+  font-size: @font-sm;
+  color: @color-text-2;
+
+  &.active {
+    background: @color-primary;
+    color: #fff;
+    font-weight: 500;
+  }
+}
+
+// 价目
+.group {
+  margin-top: @space-3;
+  padding: @space-4;
+}
+
+.group-title {
+  font-size: @font-md;
+  font-weight: 600;
+  padding-bottom: @space-2;
+  border-bottom: 2rpx solid @color-line;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: @space-3 0;
+  border-bottom: 2rpx solid @color-line;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.price-info {
+  flex: 1;
+  margin-right: @space-3;
+}
+
+.price-name {
+  font-size: @font-sm;
+  font-weight: 500;
+}
+
+.price-note {
+  margin-top: 4rpx;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+.price-num {
+  font-size: @font-sm;
+}
+
+.price-tip {
+  margin-top: @space-3;
+  text-align: center;
+  font-size: @font-xs;
+  color: @color-text-3;
+}
+
+// 案例瀑布
+.waterfall {
+  margin-top: @space-3;
+  display: flex;
+  gap: @space-3;
+  align-items: flex-start;
+}
+
+.col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: @space-3;
+}
+
+.case-card {
+  overflow: hidden;
+}
+
+.case-cover {
+  width: 100%;
+  height: 240rpx;
+  background: @color-primary-light;
+}
+
+.case-img {
+  width: 100%;
+  height: 100%;
+}
+
+.case-body {
+  padding: @space-3;
+}
+
+.case-title {
+  font-size: @font-sm;
+  font-weight: 600;
+}
+
+.case-desc {
+  margin-top: @space-1;
+  font-size: @font-xs;
+  color: @color-text-3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.bottom-space {
+  height: 180rpx;
+}
