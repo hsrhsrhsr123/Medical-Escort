@@ -1,0 +1,90 @@
+@import './styles/tokens.less';
+
+page {
+  background: @color-bg;
+  color: @color-text;
+  font-size: @font-sm;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+view,
+text,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+// 通用卡片
+.card {
+  background: @color-card;
+  border-radius: @radius-card;
+  box-shadow: @shadow-card;
+}
+
+// 主按钮(胶囊)
+.btn-primary {
+  background: @color-primary;
+  color: #fff;
+  border-radius: @radius-btn;
+  font-size: @font-md;
+  font-weight: 500;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  padding: 0;
+
+  &::after {
+    border: none;
+  }
+
+  &.btn-hover {
+    background: @color-primary-dark;
+  }
+
+  &[disabled],
+  &.disabled {
+    background: @color-primary;
+    color: #fff;
+    opacity: 0.5;
+  }
+}
+
+// 描边按钮
+.btn-plain {
+  background: @color-card;
+  color: @color-primary;
+  border: 2rpx solid @color-primary;
+  border-radius: @radius-btn;
+  font-size: @font-sm;
+  height: 72rpx;
+  line-height: 68rpx;
+  text-align: center;
+  padding: 0 @space-4;
+
+  &::after {
+    border: none;
+  }
+}
+
+.btn-danger-plain {
+  .btn-plain();
+  color: @color-danger;
+  border-color: @color-danger;
+}
+
+// 价格(香槟金)
+.price {
+  color: @color-accent;
+  font-weight: 600;
+}
+
+// 区块标题
+.section-title {
+  font-size: @font-md;
+  font-weight: 600;
+  color: @color-text;
+}

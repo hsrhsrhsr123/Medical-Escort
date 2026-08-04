@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/services/services",
+    "pages/order-create/order-create",
+    "pages/order-list/order-list",
+    "pages/order-detail/order-detail",
+    "pages/appointment/appointment",
+    "pages/appointment-list/appointment-list",
+    "pages/profile/profile",
+    "pages/measurements/list",
+    "pages/measurements/edit",
+    "pages/address/list",
+    "pages/address/edit",
+    "pages/case-detail/case-detail"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#175E54",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "王霞制衣",
+    "backgroundColor": "#F6F7F7",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#175E54",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/services/services", "text": "案例价目" },
+      { "pagePath": "pages/order-list/order-list", "text": "订单" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "c-empty": "/components/empty/index",
+    "c-status-tag": "/components/status-tag/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于展示门店位置并支持地图导航"
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

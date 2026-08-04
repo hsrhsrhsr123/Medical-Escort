@@ -1,0 +1,37 @@
+<view class="tab-bar">
+  <!-- 左侧两个 tab -->
+  <view
+    wx:for="{{tabs}}"
+    wx:key="index"
+    wx:if="{{index < 2}}"
+    class="tab-item {{active === item.index ? 'active' : ''}}"
+    data-path="{{item.path}}"
+    data-index="{{item.index}}"
+    bindtap="onTab"
+  >
+    <van-icon name="{{item.icon}}" size="22px" />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+
+  <!-- 中央凸起下单按钮 -->
+  <view class="tab-center" bindtap="onCreate">
+    <view class="center-btn">
+      <van-icon name="plus" color="#FFFFFF" size="28px" />
+    </view>
+    <text class="tab-text center-text">下单</text>
+  </view>
+
+  <!-- 右侧两个 tab -->
+  <view
+    wx:for="{{tabs}}"
+    wx:key="index"
+    wx:if="{{index >= 2}}"
+    class="tab-item {{active === item.index ? 'active' : ''}}"
+    data-path="{{item.path}}"
+    data-index="{{item.index}}"
+    bindtap="onTab"
+  >
+    <van-icon name="{{item.icon}}" size="22px" />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

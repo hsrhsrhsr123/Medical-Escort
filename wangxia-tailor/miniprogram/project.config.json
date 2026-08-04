@@ -1,0 +1,24 @@
+{
+  "description": "王霞制衣微信小程序(南京·服装定制/改衣修补/服装护理)",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "wangxia-tailor",
+  "libVersion": "3.5.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "useCompilerPlugins": ["typescript", "less"],
+    "ignoreUploadUnusedFiles": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}
